@@ -1,0 +1,5 @@
+const CACHE='piscato-shell-v1';
+const CORE=['./','./index.html','./config.js','./manifest.webmanifest','./icons/piscato.svg'];
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting();})());});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim();})());});
+self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.method!=='GET'||u.origin!==location.origin)return;if(event.request.mode==='navigate'){event.respondWith((async()=>{try{const r=await fetch(event.request);const c=await caches.open(CACHE);c.put('./index.html',r.clone());return r;}catch(_){return (await caches.match('./index.html'))||Response.error();}})());return;}event.respondWith((async()=>{const hit=await caches.match(event.request);if(hit)return hit;try{const r=await fetch(event.request);if(r.ok){const c=await caches.open(CACHE);c.put(event.request,r.clone());}return r;}catch(_){return hit||Response.error();}})());});
