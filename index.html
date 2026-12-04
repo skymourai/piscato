@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="Piscato — compagnon de pêche personnel"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><title>Piscato</title>
+<meta name="theme-color" content="#0b0d12"><meta name="description" content="Piscato — compagnon de pêche personnel"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/piscato-192.png"><title>Piscato</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -148,21 +148,25 @@ textarea:focus{outline:0;border-color:var(--red)}
 
 #piscato-auth{position:fixed;inset:0;z-index:99999;background:radial-gradient(100% 70% at 80% 100%,rgba(122,92,255,.2),transparent 60%),linear-gradient(180deg,#14171e,#0b0d12);display:none;align-items:center;justify-content:center;padding:24px;color:#f2f4f8;font-family:Inter,system-ui,sans-serif}
 #piscato-auth .auth-card{width:min(100%,420px);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:24px;padding:26px;box-shadow:0 20px 70px #0008;text-align:center}
-#piscato-auth .auth-logo{display:block;width:min(100%,210px);aspect-ratio:1;object-fit:contain;margin:0 auto 12px;border-radius:22px;filter:drop-shadow(0 10px 24px #0008)}#piscato-auth p{color:#aab2c0;line-height:1.55;font-size:14px}
-#piscato-auth button{border:0;border-radius:14px;padding:14px 18px;width:100%;font:700 17px Rajdhani,sans-serif;letter-spacing:.05em;color:#fff;cursor:pointer;margin-top:10px}
-#piscato-auth #piscato-google{background:linear-gradient(100deg,#ff3b4e,#c2185b 60%,#7a5cff)}
-#piscato-auth #piscato-facebook{background:#1877f2}
-#piscato-auth button:disabled{opacity:.65;cursor:wait}
+#piscato-auth h1{font:700 42px Rajdhani,sans-serif;margin:0 0 8px;letter-spacing:.04em}#piscato-auth p{color:#aab2c0;line-height:1.55;font-size:14px}
+#piscato-auth button{border:0;border-radius:14px;padding:15px 18px;width:100%;font:700 18px Rajdhani,sans-serif;letter-spacing:.08em;background:linear-gradient(100deg,#ff3b4e,#c2185b 60%,#7a5cff);color:#fff;cursor:pointer}
 #piscato-auth .auth-msg{font-size:12px;color:#aab2c0;margin-top:14px;overflow-wrap:anywhere}
 #piscato-account{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:5000;background:#171b24eF;border:1px solid #ffffff25;border-radius:99px;padding:7px 10px;color:#f2f4f8;font:500 11px Inter,sans-serif;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px)}
 #piscato-account span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#piscato-account button{background:transparent;border:0;color:#ff8792;font:600 11px Inter;cursor:pointer}
 #piscato-sync-status{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5000;background:#171b24eF;border:1px solid #ffffff25;border-radius:99px;padding:6px 9px;color:#b8c0ce;font:500 10px Inter,sans-serif}
 
+#piscato-auth .auth-logo{width:min(72vw,230px);height:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 8px 24px #0008)}
+#piscato-auth .auth-actions{display:grid;gap:12px;margin-top:18px}
+#piscato-auth button.auth-facebook{background:linear-gradient(100deg,#1877f2,#0866ff);}
+#piscato-loading{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#14171e,#0b0d12);color:#f2f4f8;font:600 14px Inter,sans-serif;letter-spacing:.04em;transition:opacity .3s ease}
+#piscato-loading img{width:min(52vw,190px);height:auto;filter:drop-shadow(0 8px 26px #0009)}
+#piscato-loading .loader{width:34px;height:34px;border:3px solid #ffffff25;border-top-color:#ff3b4e;border-radius:50%;animation:piscato-spin .8s linear infinite}
+@keyframes piscato-spin{to{transform:rotate(360deg)}}
+.home-logo img{width:min(78vw,330px);max-height:34vh;object-fit:contain;filter:drop-shadow(0 8px 28px #0009)}
 </style></head><body><div class="app">
 
 <section class="screen home on" id="home">
- <div class="home-logo" style="flex:1;display:grid;place-items:center;font-size:64px;filter:drop-shadow(0 0 30px rgba(255,59,78,.6))">🎣</div>
- <h1>Pis<span>cato</span></h1>
+ <div class="home-logo" style="flex:1;display:grid;place-items:center"><img src="./logo-piscato.png" alt="Piscato — compagnon de pêche"></div>
  <p>Carnassiers : indique les conditions du jour, reçois la stratégie, le leurre, la couleur, l’animation et la zone à viser.</p>
  <div class="row"><button class="btn" id="nsi">🎯 Score indice météo</button><button class="btn" id="nmet">☁️ Météo</button><button class="btn alt" id="fish">Fish On 🐟</button></div>
  <div class="row2"><button class="btn ghost" id="create">Créer une sortie</button><button class="btn ghost" id="adv">🧠 Compagnon Pêche V2<br><span>stratégie avancée</span></button></div>
@@ -201,7 +205,7 @@ textarea:focus{outline:0;border-color:var(--red)}
  <div class="cbox help-card"><h3>☁️ 4. Météo</h3><p>Recherche une ville ou sélectionne un spot enregistré pour consulter les prévisions disponibles : pression et tendance, vent et direction, rafales, pluie, ciel et température. Les graphes aident à repérer l’évolution au cours de la journée. La flèche du vent représente la direction vers laquelle il souffle ; l’orientation météo nommée « vent de sud » désigne son origine au sud.</p></div>
  <div class="cbox help-card"><h3>🗺️ 5. Carte et spots</h3><p>La carte permet de chercher un lieu, de se repérer et d’enregistrer tes spots. Lorsqu’un spot est sélectionné, l’application peut proposer des stations hydrométriques proches pour consulter le débit ou la hauteur d’eau, selon les mesures disponibles. La station peut être choisie dans la liste proposée. La disponibilité et la distance des stations dépendent du réseau de mesure.</p></div>
  <div class="cbox help-card"><h3>🐟 6. Fish On</h3><p>Après une capture, renseigne le poisson, le poste, le leurre, l’animation, la couleur, les conditions météo et les mesures éventuelles (taille et poids). Tu peux ajouter une photo, la recadrer et générer une fiche souvenir à enregistrer. La prise est ajoutée à ton carnet personnel et synchronisée avec ton compte.</p></div>
- <div class="cbox help-card"><h3>📒 7. Carnet et sauvegarde</h3><p>Le carnet est associé à ton compte Piscato et synchronisé dans ton espace privé. Utilise <b>Exporter la sauvegarde</b> pour conserver une copie personnelle, puis <b>Importer</b> pour restaurer une sauvegarde. La synchronisation nécessite une connexion internet.</p></div>
+ <div class="cbox help-card"><h3>📒 7. Carnet et sauvegarde</h3><p>Le carnet est associé à ton compte Google et synchronisé dans ton espace privé. Utilise <b>Exporter la sauvegarde</b> pour conserver une copie personnelle, puis <b>Importer</b> pour restaurer une sauvegarde. La synchronisation nécessite une connexion internet.</p></div>
  <div class="note help-note">À retenir : les recommandations sont des points de départ fondés sur des règles et les informations disponibles. Observe le poste, respecte la réglementation locale et ajuste la présentation en fonction des réactions des poissons.</div>
  <button class="btn ghost" data-home style="margin:8px 0 18px">Retour à l’accueil</button>
  </section>
@@ -211,7 +215,7 @@ textarea:focus{outline:0;border-color:var(--red)}
 
 </div>
 <div id="toast"></div>
-<div id="piscato-auth"><div class="auth-card"><img class="auth-logo" src="./icons/piscato-logo.webp" alt="Logo Piscato"><p>Connecte-toi pour retrouver ton carnet de pêche personnel, tes postes GPS et tes photos sur tes appareils.</p><button id="piscato-google">Continuer avec Google</button><button id="piscato-facebook">Continuer avec Facebook</button><div class="auth-msg" id="piscato-auth-msg">Tes postes et tes photos restent privés et ne sont visibles que depuis ton compte.</div></div></div><div id="piscato-account" style="display:none"><span id="piscato-email"></span><button id="piscato-logout">Déconnexion</button></div><div id="piscato-sync-status" style="display:none">☁️ Synchronisation activée</div>
+<div id="piscato-loading"><img src="./logo-piscato.png" alt="Piscato"><div class="loader"></div><div>Chargement de ton carnet de pêche…</div></div><div id="piscato-auth"><div class="auth-card"><img class="auth-logo" src="./logo-piscato.png" alt="Piscato"><p>Connecte-toi pour retrouver ton carnet de pêche personnel, tes postes GPS et tes photos sur tes appareils.</p><div class="auth-actions"><button id="piscato-google">Se connecter avec Google</button><button class="auth-facebook" id="piscato-facebook">Continuer avec Facebook</button></div><div class="auth-msg" id="piscato-auth-msg">Tes postes et tes photos restent privés et ne sont visibles que depuis ton compte.</div></div></div><div id="piscato-account" style="display:none"><span id="piscato-email"></span><button id="piscato-logout">Déconnexion</button></div><div id="piscato-sync-status" style="display:none">☁️ Synchronisation activée</div>
 <div id="crop"><div class="cw"><b style="font:700 22px Rajdhani;letter-spacing:.1em">RECADRER LA PHOTO</b><canvas id="cv"></canvas><div class="chips" id="crr"></div><input type="range" id="crz" min="1" max="4" step=".01" value="1" aria-label="Zoom"><div class="nav" style="grid-template-columns:1fr 2fr;width:100%"><button class="btn ghost" id="crx">Annuler</button><button class="btn alt" id="cro">Valider</button></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -228,10 +232,11 @@ window.PISCATO_BOOT=(async function(){
  window.PISCATO_SUPABASE=client;
  let session=(await client.auth.getSession()).data.session;
  if(!session){showGate();await new Promise((resolve,reject)=>{
-   const redirectTo=location.origin+location.pathname;
-   const bindOAuth=(id,provider,label)=>{const btn=document.getElementById(id);btn.onclick=async()=>{const buttons=[...document.querySelectorAll('#piscato-auth button')];buttons.forEach(b=>b.disabled=true);btn.textContent='Connexion…';msg.textContent='Redirection vers '+label+'…';const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo}});if(error){buttons.forEach(b=>b.disabled=false);btn.textContent='Réessayer avec '+label;msg.textContent='Erreur de connexion : '+error.message;}};};
-   bindOAuth('piscato-google','google','Google');
-   bindOAuth('piscato-facebook','facebook','Facebook');
+   const googleBtn=document.getElementById('piscato-google');
+   const facebookBtn=document.getElementById('piscato-facebook');
+   const startLogin=async(provider,btn,label)=>{googleBtn.disabled=true;facebookBtn.disabled=true;btn.textContent='Connexion…';msg.textContent='Redirection vers '+label+'…';const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+location.pathname}});if(error){googleBtn.disabled=false;facebookBtn.disabled=false;btn.textContent='Réessayer avec '+label;msg.textContent='Erreur de connexion : '+error.message;}};
+   googleBtn.onclick=()=>startLogin('google',googleBtn,'Google');
+   facebookBtn.onclick=()=>startLogin('facebook',facebookBtn,'Facebook');
    const {data}=client.auth.onAuthStateChange((event,s)=>{if(s){session=s;data.subscription.unsubscribe();resolve();}});
  });}
  hideGate();
@@ -268,7 +273,7 @@ window.PISCATO_BOOT=(async function(){
  }else{
   msg.textContent='Connexion au cloud indisponible : ouverture des données locales. La synchronisation reprendra dès que le réseau sera disponible.';
  }
- const account=document.getElementById('piscato-account');account.style.display='flex';document.getElementById('piscato-email').textContent=session.user.email||'Compte Piscato';
+ const account=document.getElementById('piscato-account');account.style.display='flex';document.getElementById('piscato-email').textContent=session.user.email||'Compte Google';
  document.getElementById('piscato-logout').onclick=async()=>{if(confirm('Se déconnecter de Piscato ?'))await client.auth.signOut();location.reload();};
  document.getElementById('piscato-sync-status').style.display='block';
  window.PISCATO_CLOUD_READY=cloudOk;
@@ -296,6 +301,7 @@ window.PISCATO_BOOT=(async function(){
  let syncTimer=null,syncing=false,again=false;
  window.PISCATO_QUEUE_SYNC=()=>{if(!window.PISCATO_CLOUD_READY)return;clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{if(syncing){again=true;return;}syncing=true;try{await window.PISCATO_SYNC();}catch(e){const st=document.getElementById('piscato-sync-status');st.textContent='⚠️ Synchronisation à vérifier';st.style.color='#ffc46b';console.error('Piscato sync',e);}finally{syncing=false;if(again){again=false;window.PISCATO_QUEUE_SYNC();}}},650);};
  if(cloudOk){try{await window.PISCATO_SYNC();}catch(e){console.error(e);document.getElementById('piscato-sync-status').textContent='⚠️ Synchronisation à vérifier';}}
+ const loading=document.getElementById('piscato-loading');if(loading){loading.style.opacity='0';setTimeout(()=>loading.remove(),320);}
  return true;
 })();
 </script>
@@ -717,7 +723,7 @@ function fishRes(){
  <div class="cell"><small>Pression</small><div class="num">${u(S.hpa,'hPa')}</div></div>
  <div class="cell"><small>Vent</small><div class="num">${e(S.dir)} · ${u(S.ventf,'km/h')}</div></div>
  <div class="cell w"><small>Débit / hauteur d’eau</small><div class="num">💧 ${v(S.debit)}</div>${S.station&&S.debit&&S.debit===S.dbAuto?`<small style="display:block;text-transform:none;letter-spacing:0;font:400 13px Inter;margin-top:2px">${e(S.station)}</small>`:''}</div><div class="cell w"><small>Commentaires</small><div class="cmt">${v(S.note)}</div></div></div>
- <div class="brand"><img src="./icons/piscato-logo.webp" alt="Piscato" style="width:38px;height:38px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:8px">Piscato</div></div>
+ <div class="brand">🎣 Piscato</div></div>
  <div class="hint">${S.saveOk?'✅ Prise enregistrée dans ton carnet.':'⚠️ Fiche affichée, mais sauvegarde locale impossible. Libère de la place et exporte ton carnet.'}</div>
  <div class="acts"><button class="btn alt" id="again2">Nouvelle prise</button><button class="btn ghost" id="lg2">Voir le carnet</button><button class="btn ghost" id="h2">Accueil</button></div>`;
  show('fres');$('again2').onclick=()=>$('fish').click();$('h2').onclick=()=>show('home');$('lg2').onclick=openLog;
