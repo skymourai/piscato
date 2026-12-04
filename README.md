@@ -25,3 +25,7 @@ Au premier démarrage connecté, Piscato tente de reprendre les clés historique
 ## PWA et mises à jour
 
 Le service worker vérifie périodiquement les nouvelles versions et recharge l'application lorsqu'un nouveau contrôleur est activé. Les données sont stockées séparément dans Supabase et ne sont pas supprimées par une mise à jour du code.
+
+
+### Correctif affichage photo entier
+Les photos de la liste et de la fiche prise utilisent maintenant `object-fit: contain` : aucune partie de l’image n’est coupée à l’affichage. La photo conserve ses proportions et son orientation.

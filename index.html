@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="Piscato — compagnon de pêche personnel"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/piscato.svg"><title>Piscato</title>
+<meta name="theme-color" content="#0b0d12"><meta name="description" content="Piscato — compagnon de pêche personnel"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><title>Piscato</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -67,8 +67,8 @@ textarea:focus{outline:0;border-color:var(--red)}
 #lmap{height:52vh;min-height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}.pin{background:none;border:0;font-size:28px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,59,78,.9))}
 .leaflet-popup-content a{color:#c2185b;font-weight:600}
-.lg{margin-bottom:10px;cursor:pointer}.lh{display:flex;align-items:center;gap:12px}.lh img,.lh .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:26px}.lh .num{font-size:22px;margin:0}.lh small{font:500 13px Inter;letter-spacing:0;text-transform:none}
-.det{margin-top:12px}.pv{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin:0 0 12px;display:block}.pv.hide{display:none}.chip b{color:var(--tx);font-weight:600}
+.lg{margin-bottom:10px;cursor:pointer}.lh{display:flex;align-items:center;gap:12px}.lh img,.lh .ph{width:56px;height:56px;border-radius:12px;object-fit:contain;flex:none;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:26px}.lh .num{font-size:22px;margin:0}.lh small{font:500 13px Inter;letter-spacing:0;text-transform:none}
+.det{margin-top:12px}.pv{width:100%;height:auto;max-height:70vh;object-fit:contain;object-position:center;border-radius:14px;margin:0 0 12px;display:block;background:#080a0f}.pv.hide{display:none}.chip b{color:var(--tx);font-weight:600}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#171a22;border:1px solid var(--line);padding:12px 18px;border-radius:14px;z-index:60;display:none;max-width:90%;text-align:center;font-size:14px}
 #gres .opt,#mres .opt{width:100%;margin-bottom:8px;padding:12px}
 .chkrow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font:600 22px Rajdhani;margin-bottom:12px;cursor:pointer}.chkrow input{width:24px;height:24px;padding:0;flex:none;accent-color:var(--red)}
@@ -148,8 +148,11 @@ textarea:focus{outline:0;border-color:var(--red)}
 
 #piscato-auth{position:fixed;inset:0;z-index:99999;background:radial-gradient(100% 70% at 80% 100%,rgba(122,92,255,.2),transparent 60%),linear-gradient(180deg,#14171e,#0b0d12);display:none;align-items:center;justify-content:center;padding:24px;color:#f2f4f8;font-family:Inter,system-ui,sans-serif}
 #piscato-auth .auth-card{width:min(100%,420px);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:24px;padding:26px;box-shadow:0 20px 70px #0008;text-align:center}
-#piscato-auth h1{font:700 42px Rajdhani,sans-serif;margin:0 0 8px;letter-spacing:.04em}#piscato-auth p{color:#aab2c0;line-height:1.55;font-size:14px}
-#piscato-auth button{border:0;border-radius:14px;padding:15px 18px;width:100%;font:700 18px Rajdhani,sans-serif;letter-spacing:.08em;background:linear-gradient(100deg,#ff3b4e,#c2185b 60%,#7a5cff);color:#fff;cursor:pointer}
+#piscato-auth .auth-logo{display:block;width:min(100%,210px);aspect-ratio:1;object-fit:contain;margin:0 auto 12px;border-radius:22px;filter:drop-shadow(0 10px 24px #0008)}#piscato-auth p{color:#aab2c0;line-height:1.55;font-size:14px}
+#piscato-auth button{border:0;border-radius:14px;padding:14px 18px;width:100%;font:700 17px Rajdhani,sans-serif;letter-spacing:.05em;color:#fff;cursor:pointer;margin-top:10px}
+#piscato-auth #piscato-google{background:linear-gradient(100deg,#ff3b4e,#c2185b 60%,#7a5cff)}
+#piscato-auth #piscato-facebook{background:#1877f2}
+#piscato-auth button:disabled{opacity:.65;cursor:wait}
 #piscato-auth .auth-msg{font-size:12px;color:#aab2c0;margin-top:14px;overflow-wrap:anywhere}
 #piscato-account{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:5000;background:#171b24eF;border:1px solid #ffffff25;border-radius:99px;padding:7px 10px;color:#f2f4f8;font:500 11px Inter,sans-serif;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px)}
 #piscato-account span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#piscato-account button{background:transparent;border:0;color:#ff8792;font:600 11px Inter;cursor:pointer}
@@ -198,7 +201,7 @@ textarea:focus{outline:0;border-color:var(--red)}
  <div class="cbox help-card"><h3>☁️ 4. Météo</h3><p>Recherche une ville ou sélectionne un spot enregistré pour consulter les prévisions disponibles : pression et tendance, vent et direction, rafales, pluie, ciel et température. Les graphes aident à repérer l’évolution au cours de la journée. La flèche du vent représente la direction vers laquelle il souffle ; l’orientation météo nommée « vent de sud » désigne son origine au sud.</p></div>
  <div class="cbox help-card"><h3>🗺️ 5. Carte et spots</h3><p>La carte permet de chercher un lieu, de se repérer et d’enregistrer tes spots. Lorsqu’un spot est sélectionné, l’application peut proposer des stations hydrométriques proches pour consulter le débit ou la hauteur d’eau, selon les mesures disponibles. La station peut être choisie dans la liste proposée. La disponibilité et la distance des stations dépendent du réseau de mesure.</p></div>
  <div class="cbox help-card"><h3>🐟 6. Fish On</h3><p>Après une capture, renseigne le poisson, le poste, le leurre, l’animation, la couleur, les conditions météo et les mesures éventuelles (taille et poids). Tu peux ajouter une photo, la recadrer et générer une fiche souvenir à enregistrer. La prise est ajoutée à ton carnet personnel et synchronisée avec ton compte.</p></div>
- <div class="cbox help-card"><h3>📒 7. Carnet et sauvegarde</h3><p>Le carnet est associé à ton compte Google et synchronisé dans ton espace privé. Utilise <b>Exporter la sauvegarde</b> pour conserver une copie personnelle, puis <b>Importer</b> pour restaurer une sauvegarde. La synchronisation nécessite une connexion internet.</p></div>
+ <div class="cbox help-card"><h3>📒 7. Carnet et sauvegarde</h3><p>Le carnet est associé à ton compte Piscato et synchronisé dans ton espace privé. Utilise <b>Exporter la sauvegarde</b> pour conserver une copie personnelle, puis <b>Importer</b> pour restaurer une sauvegarde. La synchronisation nécessite une connexion internet.</p></div>
  <div class="note help-note">À retenir : les recommandations sont des points de départ fondés sur des règles et les informations disponibles. Observe le poste, respecte la réglementation locale et ajuste la présentation en fonction des réactions des poissons.</div>
  <button class="btn ghost" data-home style="margin:8px 0 18px">Retour à l’accueil</button>
  </section>
@@ -208,11 +211,12 @@ textarea:focus{outline:0;border-color:var(--red)}
 
 </div>
 <div id="toast"></div>
-<div id="piscato-auth"><div class="auth-card"><h1>PIS<span style="color:#ff3b4e">C</span>ATO</h1><p>Connecte-toi avec Google pour retrouver ton carnet de pêche personnel, tes postes GPS et tes photos sur tes appareils.</p><button id="piscato-google">Se connecter avec Google</button><div class="auth-msg" id="piscato-auth-msg">Tes postes et tes photos restent privés et ne sont visibles que depuis ton compte.</div></div></div><div id="piscato-account" style="display:none"><span id="piscato-email"></span><button id="piscato-logout">Déconnexion</button></div><div id="piscato-sync-status" style="display:none">☁️ Synchronisation activée</div>
+<div id="piscato-auth"><div class="auth-card"><img class="auth-logo" src="./icons/piscato-logo.webp" alt="Logo Piscato"><p>Connecte-toi pour retrouver ton carnet de pêche personnel, tes postes GPS et tes photos sur tes appareils.</p><button id="piscato-google">Continuer avec Google</button><button id="piscato-facebook">Continuer avec Facebook</button><div class="auth-msg" id="piscato-auth-msg">Tes postes et tes photos restent privés et ne sont visibles que depuis ton compte.</div></div></div><div id="piscato-account" style="display:none"><span id="piscato-email"></span><button id="piscato-logout">Déconnexion</button></div><div id="piscato-sync-status" style="display:none">☁️ Synchronisation activée</div>
 <div id="crop"><div class="cw"><b style="font:700 22px Rajdhani;letter-spacing:.1em">RECADRER LA PHOTO</b><canvas id="cv"></canvas><div class="chips" id="crr"></div><input type="range" id="crz" min="1" max="4" step=".01" value="1" aria-label="Zoom"><div class="nav" style="grid-template-columns:1fr 2fr;width:100%"><button class="btn ghost" id="crx">Annuler</button><button class="btn alt" id="cro">Valider</button></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
 window.PISCATO_BOOT=(async function(){
  const gate=document.getElementById('piscato-auth'), msg=document.getElementById('piscato-auth-msg');
@@ -224,8 +228,10 @@ window.PISCATO_BOOT=(async function(){
  window.PISCATO_SUPABASE=client;
  let session=(await client.auth.getSession()).data.session;
  if(!session){showGate();await new Promise((resolve,reject)=>{
-   const btn=document.getElementById('piscato-google');
-   btn.onclick=async()=>{btn.disabled=true;btn.textContent='Connexion…';msg.textContent='Redirection vers Google…';const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'http://192.168.1.35:5500/'}});if(error){btn.disabled=false;btn.textContent='Réessayer';msg.textContent='Erreur de connexion : '+error.message;}};
+   const redirectTo=location.origin+location.pathname;
+   const bindOAuth=(id,provider,label)=>{const btn=document.getElementById(id);btn.onclick=async()=>{const buttons=[...document.querySelectorAll('#piscato-auth button')];buttons.forEach(b=>b.disabled=true);btn.textContent='Connexion…';msg.textContent='Redirection vers '+label+'…';const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo}});if(error){buttons.forEach(b=>b.disabled=false);btn.textContent='Réessayer avec '+label;msg.textContent='Erreur de connexion : '+error.message;}};};
+   bindOAuth('piscato-google','google','Google');
+   bindOAuth('piscato-facebook','facebook','Facebook');
    const {data}=client.auth.onAuthStateChange((event,s)=>{if(s){session=s;data.subscription.unsubscribe();resolve();}});
  });}
  hideGate();
@@ -262,7 +268,7 @@ window.PISCATO_BOOT=(async function(){
  }else{
   msg.textContent='Connexion au cloud indisponible : ouverture des données locales. La synchronisation reprendra dès que le réseau sera disponible.';
  }
- const account=document.getElementById('piscato-account');account.style.display='flex';document.getElementById('piscato-email').textContent=session.user.email||'Compte Google';
+ const account=document.getElementById('piscato-account');account.style.display='flex';document.getElementById('piscato-email').textContent=session.user.email||'Compte Piscato';
  document.getElementById('piscato-logout').onclick=async()=>{if(confirm('Se déconnecter de Piscato ?'))await client.auth.signOut();location.reload();};
  document.getElementById('piscato-sync-status').style.display='block';
  window.PISCATO_CLOUD_READY=cloudOk;
@@ -621,7 +627,7 @@ function render(){
  if(s.type==='text')h+=`<input id="inp" maxlength="60" placeholder="${e(s.ph)}" inputmode="${s.im||'text'}" value="${e(S[s.k])}" autocomplete="off">`;
  else if(s.type==='sortiedate'){if(!S.date)S.date=dayOpts()[0][0];h+=`<div class="opts">${dayOpts().map(([v,l,sub])=>`<button type="button" class="opt ${S.date===v?'sel':''}" data-sortie-date="${v}"><span class="ic">📅</span><div><b>${e(l)}</b><small class="s">${e(sub)}</small></div></button>`).join('')}</div><div class="hint">Choisis un jour parmi les 7 prochains jours. En mode automatique, la météo sera calculée pour la date sélectionnée.</div>`}
  else if(s.type==='dt'){if(!S.date){const n=new Date(),p=x=>String(x).padStart(2,'0');S.date=n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate());S.time=p(n.getHours())+':'+p(n.getMinutes())}h+=`<div class="dt"><label>Date<input id="d1" type="date" value="${S.date}"></label><label>Heure<input id="d2" type="time" value="${S.time}"></label></div>`}
- else if(s.type==='photo')h+=`<label class="btn ghost" style="display:block;text-align:center;margin-bottom:14px">📷 Prendre / choisir une photo<input id="ph" type="file" accept="image/*" hidden></label><img id="pv" class="pv ${S.photo?'':'hide'}" src="${S.photo||''}"><div class="hint">Optionnel · compressée pour ne pas encombrer ton stockage</div>`;
+ else if(s.type==='photo')h+=`<label class="btn ghost" style="display:block;text-align:center;margin-bottom:14px">📷 Prendre / choisir une photo<input id="ph" type="file" accept="image/*,.heic,.heif" hidden></label><img id="pv" class="pv ${S.photo?'':'hide'}" src="${S.photo||''}"><div class="hint">Optionnel · photo entière, sans recadrage. Proportions d’origine conservées et poids réduit automatiquement.</div>`;
  else if(s.type==='mesure')h+=[['T','📏','Taille','cm','taille'],['P','⚖️','Poids','kg','poids']].map(([a,ic,l,u,k])=>`<label class="chkrow"><input type="checkbox" id="c${a}" ${S['c'+a]?'checked':''}><span>${ic} ${l}</span></label><input id="i${a}" inputmode="decimal" maxlength="8" placeholder="${l} en ${u}" value="${e(S[k])}" autocomplete="off" style="margin:-4px 0 12px;${S['c'+a]?'':'display:none'}">`).join('')+'<div class="hint">Coche ce que tu as mesuré · saisis seulement le nombre</div>';
  else if(s.type==='dday')h+=`<div class="opts">${dayOpts().map(([v,l,sub])=>`<button class="opt ${S.adate===v?'sel':''}" data-d="${v}" data-l="${e(l)}"><span class="ic">📅</span><div><b>${e(l)}</b><small>${sub}</small></div></button>`).join('')}</div><div id="dnote">${S.autoOK&&S.adate?autoNote():''}</div>`;
  else if(s.type==='loc')h+=`<div class="srch"><input id="lci" placeholder="Ville, lac, rivière…" autocomplete="off"><button class="btn" id="lcg">OK</button></div><div id="lcr">${F===ADV?(S.locOK?`<div class="note">📍 ${e(S.locName)}</div>`:''):autoNote()}</div>${spots.length?'<div class="hint" style="text-align:left">Ou choisis un de tes spots :</div>':''}<div class="opts">${spots.map(x=>`<button class="opt ${S.locId===x.id?'sel':''}" data-id="${x.id}"><span class="ic">📍</span><div><b>${e(x.nom)}</b></div></button>`).join('')}</div>`;
@@ -711,7 +717,7 @@ function fishRes(){
  <div class="cell"><small>Pression</small><div class="num">${u(S.hpa,'hPa')}</div></div>
  <div class="cell"><small>Vent</small><div class="num">${e(S.dir)} · ${u(S.ventf,'km/h')}</div></div>
  <div class="cell w"><small>Débit / hauteur d’eau</small><div class="num">💧 ${v(S.debit)}</div>${S.station&&S.debit&&S.debit===S.dbAuto?`<small style="display:block;text-transform:none;letter-spacing:0;font:400 13px Inter;margin-top:2px">${e(S.station)}</small>`:''}</div><div class="cell w"><small>Commentaires</small><div class="cmt">${v(S.note)}</div></div></div>
- <div class="brand">🎣 Piscato</div></div>
+ <div class="brand"><img src="./icons/piscato-logo.webp" alt="Piscato" style="width:38px;height:38px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:8px">Piscato</div></div>
  <div class="hint">${S.saveOk?'✅ Prise enregistrée dans ton carnet.':'⚠️ Fiche affichée, mais sauvegarde locale impossible. Libère de la place et exporte ton carnet.'}</div>
  <div class="acts"><button class="btn alt" id="again2">Nouvelle prise</button><button class="btn ghost" id="lg2">Voir le carnet</button><button class="btn ghost" id="h2">Accueil</button></div>`;
  show('fres');$('again2').onclick=()=>$('fish').click();$('h2').onclick=()=>show('home');$('lg2').onclick=openLog;
@@ -722,7 +728,8 @@ const LS=(k,d)=>window.PISCATO_LOCAL.get(k,d);
 const SV=(k,v)=>{const ok=window.PISCATO_LOCAL.set(k,v);if(ok&&['cp_spots','cp_prises','cp_city','cp_si'].includes(k))window.PISCATO_QUEUE_SYNC();return ok};
 const safeId=(v,prefix)=>typeof v==='string'&&new RegExp('^'+prefix+'[0-9]{10,24}$').test(v);
 const safeSpot=x=>x&&typeof x==='object'&&safeId(x.id,'s')&&typeof x.nom==='string'&&x.nom.length<=120&&Number.isFinite(+x.lat)&&Number.isFinite(+x.lon)&&Math.abs(+x.lat)<=90&&Math.abs(+x.lon)<=180;
-const safePrise=x=>x&&typeof x==='object'&&safeId(x.id,'p')&&typeof x.poisson==='string'&&x.poisson.length<=80&&(!x.photo||(typeof x.photo==='string'&&x.photo.length<=1500000&&(/^data:image\/(png|jpeg|webp);base64,/i.test(x.photo)||/^https:\/\/bzwjorbvvzlmfvwaakfl\.supabase\.co\/storage\/v1\/object\/sign\/piscato-private\//i.test(x.photo))));
+const safePhotoUrl=value=>{try{const u=new URL(value),base=new URL(window.PISCATO_CONFIG.url);return u.protocol==='https:'&&u.hostname===base.hostname&&u.pathname.startsWith('/storage/v1/object/sign/piscato-private/')}catch(_){return false}};
+const safePrise=x=>x&&typeof x==='object'&&safeId(x.id,'p')&&typeof x.poisson==='string'&&x.poisson.length<=80&&(!x.photo||(typeof x.photo==='string'&&x.photo.length<=1500000&&(/^data:image\/(png|jpeg|webp);base64,/i.test(x.photo)||safePhotoUrl(x.photo))));
 let spots=LS('cp_spots',[]),prises=LS('cp_prises',[]),MT=LS('cp_city',null),days=7,chs=[],LM,LG,PM,PEND,LF='';
 if(!Array.isArray(spots))spots=[];else spots=spots.filter(safeSpot).map(x=>({...x,lat:+x.lat,lon:+x.lon}));
 if(!Array.isArray(prises))prises=[];else prises=prises.filter(safePrise);
@@ -778,18 +785,49 @@ $('nmet').onclick=openMeteo;$('nmap').onclick=openMap;$('nlog').onclick=openLog;
 const num=t=>String(t||'').replace(/[^\d.,\-]/g,''),un=(t,x)=>num(t)?num(t)+' '+x:'',dbt=t=>/^[\d.,\s]+$/.test(t||'')?String(t).trim()+' m³/s':(t||'');
 function initMz(){[['T','taille'],['P','poids']].forEach(([a,k])=>{const c=$('c'+a),i=$('i'+a);c.onchange=()=>{S['c'+a]=c.checked;i.style.display=c.checked?'':'none';if(c.checked)i.focus();else S[k]=''};i.oninput=()=>S[k]=i.value})}
 let CR={},dr;
-function pickPhoto(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Choisis un fichier image.');ev.target.value='';return}if(f.size>15*1024*1024){toast('Image trop volumineuse (15 Mo maximum).');ev.target.value='';return}const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{URL.revokeObjectURL(url);CR={im,r:im.width/im.height,q:im.width/im.height,z:1,x:0,y:0};$('crz').value=1;$('crop').classList.add('on');
- $('crr').innerHTML=[['Original',CR.r],['4:3',4/3],['1:1',1],['3:4',.75],['16:9',16/9]].map((a,i)=>`<span class="chip ${i?'':'on'}" data-r="${a[1]}">${a[0]}</span>`).join('');sizeCrop()};im.onerror=()=>{URL.revokeObjectURL(url);toast('Impossible de lire cette image.');ev.target.value=''};im.src=url;ev.target.value=''}
-function sizeCrop(){const mw=Math.min(innerWidth-32,440),mh=innerHeight*.5;let w=mw,h=w/CR.q;if(h>mh){h=mh;w=h*CR.q}CR.w=$('cv').width=Math.round(w);CR.h=$('cv').height=Math.round(h);drawCrop()}
-function drawCrop(){const{im,w,h}=CR,s=Math.max(w/im.width,h/im.height)*CR.z,dw=im.width*s,dh=im.height*s,mx=(dw-w)/2,my=(dh-h)/2;CR.x=Math.max(-mx,Math.min(mx,CR.x));CR.y=Math.max(-my,Math.min(my,CR.y));const g=$('cv').getContext('2d');g.clearRect(0,0,w,h);g.drawImage(im,(w-dw)/2+CR.x,(h-dh)/2+CR.y,dw,dh)}
-const closeCrop=()=>{$('crop').classList.remove('on');if(CR.im)URL.revokeObjectURL(CR.im.src)};
-$('crr').onclick=ev=>{const c=ev.target.closest('[data-r]');if(!c)return;CR.q=+c.dataset.r;CR.x=CR.y=0;document.querySelectorAll('#crr .chip').forEach(x=>x.classList.toggle('on',x===c));sizeCrop()};
-$('crz').oninput=ev=>{CR.z=+ev.target.value;drawCrop()};
-$('cv').onpointerdown=ev=>{dr=[ev.clientX,ev.clientY];$('cv').setPointerCapture(ev.pointerId)};
-$('cv').onpointermove=ev=>{if(!dr)return;CR.x+=ev.clientX-dr[0];CR.y+=ev.clientY-dr[1];dr=[ev.clientX,ev.clientY];drawCrop()};
-$('cv').onpointerup=$('cv').onpointercancel=()=>dr=null;
-$('crx').onclick=closeCrop;
-$('cro').onclick=()=>{const{im,w,h}=CR,k=720/Math.max(w,h),o=document.createElement('canvas');o.width=Math.round(w*k);o.height=Math.round(h*k);const s=Math.max(w/im.width,h/im.height)*CR.z*k,dw=im.width*s,dh=im.height*s;o.getContext('2d').drawImage(im,(o.width-dw)/2+CR.x*k,(o.height-dh)/2+CR.y*k,dw,dh);S.photo=o.toDataURL('image/jpeg',.6);$('pv').src=S.photo;$('pv').classList.remove('hide');closeCrop()};
+async function pickPhoto(ev){
+ const input=ev.target,f=input.files&&input.files[0];if(!f)return;
+ const isHeic=/\.(heic|heif)$/i.test(f.name)||/^image\/(heic|heif|heic-sequence|heif-sequence)$/i.test(f.type);
+ const isImage=/^image\//i.test(f.type);
+ if(!isHeic&&!isImage){toast('Choisis un fichier image.');input.value='';return}
+ if(f.size>15*1024*1024){toast('Image trop volumineuse (15 Mo maximum).');input.value='';return}
+ let photoBlob=f;
+ if(isHeic){
+  if(typeof window.heic2any!=='function'){toast('Le convertisseur HEIC ne se charge pas. Vérifie ta connexion puis réessaie.');input.value='';return}
+  try{const converted=await window.heic2any({blob:f,toType:'image/jpeg',quality:.9});photoBlob=Array.isArray(converted)?converted[0]:converted;}
+  catch(err){console.error('Conversion HEIC impossible',err);toast('Impossible de convertir cette photo HEIC.');input.value='';return}
+ }
+ const im=new Image(),url=URL.createObjectURL(photoBlob);
+ im.onload=async()=>{
+  URL.revokeObjectURL(url);
+  try{
+   // Réduction proportionnelle : aucune zone de la photo n'est coupée.
+   // On ajuste progressivement dimensions et qualité pour rester sous la limite locale.
+   let result=null;
+   for(const maxSide of [1600,1440,1280,1120,960]){
+    const scale=Math.min(1,maxSide/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round((im.naturalWidth||im.width)*scale));
+    canvas.height=Math.max(1,Math.round((im.naturalHeight||im.height)*scale));
+    canvas.getContext('2d',{alpha:false}).drawImage(im,0,0,canvas.width,canvas.height);
+    for(const quality of [.84,.78,.72,.66]){
+     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+     if(blob&&blob.size<=1000000){result=blob;break;}
+     if(blob)result=blob;
+    }
+    if(result&&result.size<=1000000)break;
+   }
+   if(!result)throw new Error('Compression de la photo impossible');
+   const reader=new FileReader();
+   reader.onload=()=>{S.photo=String(reader.result);$('pv').src=S.photo;$('pv').classList.remove('hide');toast('Photo entière ajoutée, sans recadrage.');};
+   reader.onerror=()=>toast('Impossible de préparer cette photo.');
+   reader.readAsDataURL(result);
+  }catch(err){console.error('Préparation photo impossible',err);toast('Impossible de préparer cette photo.');}
+  finally{input.value='';}
+ };
+ im.onerror=()=>{URL.revokeObjectURL(url);toast('Impossible de lire cette image.');input.value=''};
+ im.src=url;input.value='';
+}
 
 /* ===== Météo auto pour une prise (archive ou prévision) ===== */
 async function autoMeteo(){
