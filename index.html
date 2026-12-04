@@ -225,7 +225,7 @@ window.PISCATO_BOOT=(async function(){
  let session=(await client.auth.getSession()).data.session;
  if(!session){showGate();await new Promise((resolve,reject)=>{
    const btn=document.getElementById('piscato-google');
-   btn.onclick=async()=>{btn.disabled=true;btn.textContent='Connexion…';msg.textContent='Redirection vers Google…';const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){btn.disabled=false;btn.textContent='Réessayer';msg.textContent='Erreur de connexion : '+error.message;}};
+   btn.onclick=async()=>{btn.disabled=true;btn.textContent='Connexion…';msg.textContent='Redirection vers Google…';const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'http://192.168.1.35:5500/'}});if(error){btn.disabled=false;btn.textContent='Réessayer';msg.textContent='Erreur de connexion : '+error.message;}};
    const {data}=client.auth.onAuthStateChange((event,s)=>{if(s){session=s;data.subscription.unsubscribe();resolve();}});
  });}
  hideGate();
