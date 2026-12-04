@@ -273,9 +273,9 @@ window.PISCATO_BOOT=(async function(){
  }else{
   msg.textContent='Connexion au cloud indisponible : ouverture des données locales. La synchronisation reprendra dès que le réseau sera disponible.';
  }
- const account=document.getElementById('piscato-account');account.style.display='flex';
+ const onHome=document.querySelector('.screen.on')?.id==='home';const account=document.getElementById('piscato-account');account.style.display=onHome?'flex':'none';
  document.getElementById('piscato-logout').onclick=async()=>{if(confirm('Se déconnecter de Piscato ?'))await client.auth.signOut();location.reload();};
- document.getElementById('piscato-sync-status').style.display='block';
+ document.getElementById('piscato-sync-status').style.display=onHome?'block':'none';
  window.PISCATO_CLOUD_READY=cloudOk;
  window.PISCATO_SYNC=async function(){
   if(!navigator.onLine)return;
@@ -338,7 +338,7 @@ const FISHON={steps:[
  {k:"note",t:"Commentaires",type:"area",ph:"Un petit mot sur cette prise…"}],done:()=>fishRes()};
 const $=id=>document.getElementById(id);let st=0,S={},F=SORTIE;
 const e=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const onHome=id==='home';const account=document.getElementById('piscato-account');const sync=document.getElementById('piscato-sync-status');if(account)account.style.display=onHome?'flex':'none';if(sync)sync.style.display=onHome?'block':'none';scrollTo(0,0)};
 const lab=(k,v)=>LAB[k].find(o=>o[0]===v)[2];
 
 /* ===== Sortie avancée (matrice complète) ===== */
