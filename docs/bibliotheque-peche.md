@@ -14,7 +14,7 @@ Chaque fiche comprend une approche, un leurre, une indication de taille, une rè
 Important : ces fiches constituent une base de stratégie et non 72 prescriptions universelles. Les tailles et grammages doivent être affinés selon la profondeur réelle, le courant, la densité du fourrage, le matériel et les conditions du jour. Les températures, la transparence, la pression atmosphérique, le vent, la luminosité et le type de poste devront être intégrés à une prochaine version de la matrice.
 
 ## Wiki des leurres
-Le Wiki initial présente 28 familles et montages artificiels. Piscato reste exclusivement orienté pêche aux leurres.
+Le Wiki initial présente 40 familles et montages artificiels. Piscato reste exclusivement orienté pêche aux leurres.
 
 ## Images des espèces
 Les fiches référencent les neuf images fournies dans `images-species/` :
@@ -27,3 +27,6 @@ Aucune période d'ouverture nationale simplifiée ne doit être affichée comme 
 
 ## Préservation des données
 Ne pas modifier les tables, politiques, authentification, stockage, synchronisation ou données Supabase. Ne pas réinitialiser les captures, les postes GPS, les photos ou le carnet.
+
+
+Complément ajouté : Free rig, Jika rig, Cheburashka, split shot, weightless, Neko rig, tête plombée, sabot/football head, verticale, buzzbait et micro-jig. La liste est un inventaire de référence ; chaque montage doit être choisi selon le poisson, le poste, le courant, la profondeur et la réglementation locale.
