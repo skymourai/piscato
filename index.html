@@ -40,6 +40,16 @@ input:focus{outline:0;border-color:var(--red);box-shadow:0 0 18px rgba(255,59,78
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cell{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .cell .num{font-size:25px;font-weight:700;margin-top:4px}.cell.w{grid-column:1/-1}
+.advice-grid{margin-top:12px}
+.advice-cell{min-width:0}
+.advice-badge{display:inline-flex;align-items:center;gap:6px;margin:9px 0 7px;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.2}
+.advice-badge.press-down,.advice-badge.wind-ideal{background:#1d9b59;color:#fff}
+.advice-badge.press-stable{background:#f1f3f5;color:#20242a}
+.advice-badge.press-up{background:#e58a24;color:#171717}
+.advice-badge.wind-calm,.advice-badge.wind-fresh{background:#f0cf38;color:#252525}
+.advice-badge.wind-strong{background:#d93636;color:#fff}
+.advice-copy{font-size:12px;line-height:1.45;color:var(--tx);margin:0}
+.advice-meta{font-size:10px;color:var(--mut);margin-top:7px}
 .note{margin-top:12px;font-size:13px;color:#ffc46b;background:rgba(255,196,107,.1);border:1px solid rgba(255,196,107,.3);border-radius:12px;padding:10px 12px}
 .acts{display:grid;gap:10px;margin-top:20px}
 
@@ -1080,7 +1090,7 @@ async function loadSI(){
  catch(_){$('siout').innerHTML='<div class="note">Impossible de charger les données (connexion ?).</div>'}
 }
 function drawSI(){
- const r=dayScores(SJ,SD+1),o=r.off,legal=r.st.filter(x=>x.legal),avg=legal.reduce((a,x)=>a+x.s,0)/(legal.length||1);
+ const r=dayScores(SJ,SD+1),o=r.off,legal=r.st.filter(x=>x.legal),avg=legal.reduce((a,x)=>a+x.s,0)/(legal.length||1),avgDP=legal.length?legal.reduce((a,x)=>a+x.dP,0)/legal.length:0,avgWind=legal.length?legal.reduce((a,x)=>a+x.V,0)/legal.length:0;
  const pool=legal.filter(x=>SD>0||x.t+SM>Date.now());let best=null;
  if(pool.length){const n=Math.min(8,pool.length);for(let a=0;a+n<=pool.length;a++){const w=pool.slice(a,a+n),m=w.reduce((x,y)=>x+y.s,0)/n;if(!best||m>best.m)best={w,m}}}
  let hero='<div class="note">Plus aucun créneau de pêche autorisé aujourd’hui : choisis un autre jour.</div>',pk=null;
@@ -1094,6 +1104,10 @@ function drawSI(){
  $('siout').innerHTML=`<div style="color:var(--mut);margin-bottom:8px">📍 ${e(SI.name)}</div>${hero}
  <div class="grid">${c('Indice du jour',avg.toFixed(1)+' / 10 · '+ql(avg))}${c('Pêche autorisée',hm(r.lo,o)+' → '+hm(r.hi,o))}${c('Soleil','☀️ '+hm(r.sr,o)+' → '+hm(r.ss,o))}${c('Lune',['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'][mp]+' '+Math.round(r.ph.f*100)+' % · ↑ '+(mr?hm(mr,o):'–')+' ↓ '+(ms?hm(ms,o):'–'))}</div>
  <div class="cbox sc" id="sisc" style="padding:8px">${tb}</div>
+ <div class="grid advice-grid">
+  <div class="cell advice-cell"><small>Pression</small>${avgDP < -1 ? '<div class="advice-badge press-down">● En baisse</div><p class="advice-copy">Les poissons s’activent souvent avant le front = c’est le moment.</p>' : avgDP > 1 ? '<div class="advice-badge press-up">● En hausse</div><p class="advice-copy">Activité souvent en retrait = ralentis l’animation, pêche finesse.</p>' : '<div class="advice-badge press-stable">● Stable</div><p class="advice-copy">Ni frein ni coup de pouce = les autres facteurs décident.</p>'}<div class="advice-meta">Tendance moyenne : ${avgDP>0?'+':''}${avgDP.toFixed(1)} hPa / 3 h</div></div>
+  <div class="cell advice-cell"><small>Vent</small>${avgWind < 3 ? '<div class="advice-badge wind-calm">● Calme · moins de 3 km/h</div><p class="advice-copy">Surface lisse = les poissons voient tout et se méfient.</p>' : avgWind <= 23 ? '<div class="advice-badge wind-ideal">● Idéal · 3 à 23 km/h</div><p class="advice-copy">La surface est ridée, les poissons s’activent.</p>' : avgWind <= 29 ? '<div class="advice-badge wind-fresh">● Soutenu · 23 à 29 km/h</div><p class="advice-copy">Encore pêchable = vise les berges abritées.</p>' : '<div class="advice-badge wind-strong">● Fort · plus de 29 km/h</div><p class="advice-copy">La pêche devient difficile, sécurité d’abord.</p>'}<div class="advice-meta">Vent moyen prévu : ${Math.round(avgWind)} km/h</div></div>
+ </div>
  <div class="hint" style="text-align:left">Flèche du vent : direction vers laquelle le vent souffle (et non sa provenance). Heures grisées = pêche interdite (plus de 30 min avant le lever ou après le coucher du soleil, art. R436-13). Exceptions locales possibles : vérifie les arrêtés de ton département.</div>`;
  if(pk)$('sisc').scrollLeft=Math.max(0,new Date(pk.t+o*1e3).getUTCHours()*46-60);
 }
