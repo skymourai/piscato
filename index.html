@@ -1176,6 +1176,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{co
 </script>
 <script id="piscato-species-wiki">
 (()=>{
+const $=id=>document.getElementById(id);
 const speciesData=[
 {n:"Brochet",s:"Esox lucius",img:"brochet.jpg",emoji:"🐊",desc:"Grand prédateur d’eau douce, souvent embusqué près des structures et des herbiers.",hab:"Lacs, étangs, réservoirs, canaux et rivières lentes ; zones riches en végétation et postes d’embuscade.",diet:"Poissons principalement, avec une prédation opportuniste sur d’autres proies aquatiques.",fish:"Shads, swimbaits, jerkbaits, glidebaits, spinnerbaits, chatterbaits et leurres de surface.",method:"Prospection des bordures, récupération linéaire ou stop-and-go, pauses près des obstacles. Adapter la taille du leurre à la profondeur et au fourrage.",},
 {n:"Sandre",s:"Sander lucioperca",img:"sandre.jpg",emoji:"👁️",desc:"Percidé grégaire ou solitaire selon la taille, adapté aux eaux souvent profondes ou teintées.",hab:"Lacs, retenues, canaux et rivières ; fonds durs ou mixtes, cassures, chenaux, piles et zones de courant modéré.",diet:"Poissons et invertébrés, avec une part piscivore qui augmente avec la taille.",fish:"Shads, finesse shads, pintails, lames vibrantes, leurres métalliques et poissons nageurs.",method:"Pêche à gratter, verticale et linéaire près du fond ; contrôler le contact avec le substrat et varier les pauses.",},
@@ -1265,6 +1266,8 @@ renderGrid();
 
 <script id="piscato-matrix-lure-wiki">
 (()=>{
+const $=id=>document.getElementById(id);
+const e=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const species=['Brochet','Sandre','Perche','Black-bass','Silure','Truite fario','Truite arc-en-ciel','Chevesne','Aspe'];
 const seasonNames=['Printemps','Été','Automne','Hiver'];
 const profiles={
