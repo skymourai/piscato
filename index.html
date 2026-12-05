@@ -197,8 +197,8 @@ textarea:focus{outline:0;border-color:var(--red)}
 <section class="screen res" id="res"></section>
 <section class="screen res" id="fres"></section>
 <section class="screen" id="strategy-library"><div class="hd"><button class="back" id="strategyBack">‹</button><h2>Matrice avancée</h2></div>
- <p class="hint">Stratégies leurres croisées par espèce et saison. Les plans A et B proposent des approches différentes.</p>
- <div class="grid"><select id="strategySpecies"><option value="">Toutes les espèces</option></select><select id="strategySeason"><option value="">Toutes les saisons</option><option>Printemps</option><option>Été</option><option>Automne</option><option>Hiver</option></select></div><div id="strategyCount" class="hint"></div><div id="strategyResults"></div></section>
+ <p class="hint">72 plans de base (9 espèces × 4 saisons × 2 approches), ajustés selon le milieu et les conditions du jour. Les indications restent des points de départ à confronter à ce que tu observes.</p>
+ <div class="grid"><select id="strategySpecies"><option value="">Toutes les espèces</option></select><select id="strategySeason"><option value="">Toutes les saisons</option><option>Printemps</option><option>Été</option><option>Automne</option><option>Hiver</option></select><select id="strategyWater"><option value="">Milieu : non précisé</option><option value="river">Rivière / fleuve</option><option value="lake">Lac / retenue</option><option value="pond">Étang</option><option value="canal">Canal</option><option value="stream">Ruisseau</option></select><select id="strategyTemp"><option value="">Température : inconnue</option><option value="cold">Eau froide · moins de 10 °C</option><option value="mild">Eau tempérée · 10 à 18 °C</option><option value="warm">Eau chaude · plus de 18 °C</option></select><select id="strategyClarity"><option value="">Clarté : non précisée</option><option value="clear">Claire</option><option value="tinted">Teintée</option><option value="muddy">Très trouble / chargée</option><option value="green">Verte / algues</option></select><select id="strategyCurrent"><option value="">Courant : non précisé</option><option value="still">Nul / très faible</option><option value="light">Faible</option><option value="medium">Modéré</option><option value="strong">Fort</option></select><select id="strategyApproach"><option value="">Depuis le bord ou bateau ?</option><option value="shore">Du bord</option><option value="boat">En bateau</option></select><select id="strategyActivity"><option value="">Activité : non observée</option><option value="feeding">Chasses / poissons actifs</option><option value="follows">Suivis sans attaque</option><option value="quiet">Aucune activité visible</option></select></div><div id="strategyCount" class="hint"></div><div id="strategyResults"></div></section>
  <section class="screen" id="lure-wiki"><div class="hd"><button class="back" id="lureBack">‹</button><h2>Wiki des leurres</h2></div><p class="hint">Comprendre le fonctionnement, les animations et les conditions d’emploi des leurres artificiels.</p><div class="grid" id="lureGrid"></div></section>
  <section class="screen" id="species"><div class="hd"><button class="back" id="speciesBack">‹</button><h2>Espèces à pêcher</h2></div><p class="hint">Les 9 espèces de référence de Piscato. Sélectionne un poisson pour ouvrir sa fiche.</p><div id="speciesGrid" class="grid"></div></section>
 <section class="screen" id="met"><div class="hd"><button class="back" data-home>‹</button><h2>Météo</h2></div>
@@ -1237,16 +1237,41 @@ for(const sp of species){
  }
 }
 const $=id=>document.getElementById(id);
+function strategyAdaptation(x){
+ const water=$('strategyWater').value,temp=$('strategyTemp').value,clarity=$('strategyClarity').value,current=$('strategyCurrent').value,approach=$('strategyApproach').value,activity=$('strategyActivity').value;
+ const out=[];
+ if(water==='river'||water==='stream')out.push('En eau courante : lance trois-quarts amont ou amont selon le leurre, contrôle la dérive et augmente le lest uniquement si tu perds le contact ou le contrôle.');
+ if(water==='lake'||water==='pond')out.push('En eau calme : prospecte les structures, les bordures et les changements de profondeur ; teste plusieurs couches avant de conclure que les poissons sont absents.');
+ if(water==='canal')out.push('En canal : cible les cassures, piles, écluses et bordures ; adapte l’angle pour présenter le leurre près des structures sans rester accroché.');
+ if(temp==='cold')out.push('Eau froide mesurée ou estimée sous 10 °C : commence par ralentir et allonger les pauses ; garde une présentation plus mobile si des chasses sont visibles.');
+ if(temp==='mild')out.push('Eau tempérée entre 10 et 18 °C : explore plusieurs vitesses et profondeurs ; la présence de fourrage reste plus informative que la température seule.');
+ if(temp==='warm')out.push('Eau chaude au-dessus de 18 °C : recherche les zones oxygénées, les arrivées d’eau et les fenêtres de faible lumière ; évite d’insister dans une couche pauvre en oxygène.');
+ if(clarity==='clear')out.push('Eau claire : démarre avec un coloris naturel, une silhouette discrète et des lancers éloignés du poste.');
+ if(clarity==='tinted')out.push('Eau teintée : augmente légèrement le contraste ou la vibration, sans grossir automatiquement le leurre.');
+ if(clarity==='muddy')out.push('Eau très trouble : privilégie un signal facile à localiser (vibration, silhouette contrastée) et réduis la vitesse si les poissons ont peu de temps pour intercepter.');
+ if(clarity==='green')out.push('Eau verte / algues : choisis un contraste visible et vérifie que le leurre ne ramasse pas les végétaux à chaque passage.');
+ if(current==='still')out.push('Courant nul : un lest léger et une descente naturelle peuvent suffire ; ne surplombe pas inutilement le leurre.');
+ if(current==='light')out.push('Courant faible : laisse le leurre travailler dans la dérive et ajuste le poids pour garder une trajectoire maîtrisée.');
+ if(current==='medium')out.push('Courant modéré : augmente le lest seulement jusqu’au contrôle souhaité ; présente le leurre le long des veines et contre-courants.');
+ if(current==='strong')out.push('Courant fort : vise les amortis, bordures et zones de refuge ; utilise un leurre assez dense pour contrôler la présentation sans forcer.');
+ if(approach==='shore')out.push('Du bord : privilégie les angles qui longent la berge, les pointes et les postes accessibles ; évite de piétiner la zone avant de pêcher.');
+ if(approach==='boat')out.push('En bateau : approche à distance, garde une dérive ou une position stable et couvre les cassures en éventail ; la verticale n’est pertinente que si le poste et la profondeur s’y prêtent.');
+ if(activity==='feeding')out.push('Chasses visibles : approche sans traverser la zone, lance au-delà et ramène à travers l’activité ; teste d’abord la vitesse correspondant à la poursuite observée.');
+ if(activity==='follows')out.push('Suivis sans attaque : ralentis, change l’angle ou la profondeur et propose un profil plus discret avant de changer complètement de secteur.');
+ if(activity==='quiet')out.push('Aucune activité visible : cela ne prouve pas l’absence de poissons ; explore méthodiquement les postes de tenue et change de couche après quelques passages.');
+ if(!out.length)out.push('Renseigne quelques conditions ci-dessus pour obtenir une adaptation plus ciblée. Sans mesure de température ou observation de fourrage, Piscato n’en invente pas.');
+ return out.join(' ');
+}
 function renderStrategies(){
  const fsp=$('strategySpecies').value,fs=$('strategySeason').value;
  const rows=strategies.filter(x=>(!fsp||x.species===fsp)&&(!fs||x.season===fs));
  $('strategyCount').textContent=rows.length+' plans disponibles · '+rows.length/2+' combinaisons espèce / saison';
- $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span></div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p></article>`).join('');
+ $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span></div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p><h3>Adaptation aux conditions</h3><p>${strategyAdaptation(x)}</p></article>`).join('');
  $('strategyResults').querySelectorAll('[data-fish-link]').forEach(b=>b.onclick=()=>{show('species');const c=[...$('speciesGrid').querySelectorAll('[data-species]')].find(v=>v.dataset.species===b.dataset.fishLink);if(c)c.click()});
  $('strategyResults').querySelectorAll('[data-lure-link]').forEach(b=>b.onclick=()=>{show('lure-wiki');const c=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>v.dataset.lure===b.dataset.lureLink);if(c)c.click()});
 }
 species.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;$('strategySpecies').append(o)});
-$('strategySpecies').onchange=renderStrategies;$('strategySeason').onchange=renderStrategies;renderStrategies();
+['strategySpecies','strategySeason','strategyWater','strategyTemp','strategyClarity','strategyCurrent','strategyApproach','strategyActivity'].forEach(id=>$(id).onchange=renderStrategies);renderStrategies();
 const lures=[
 ['Shad / paddle tail','Souple à caudale qui bat à la récupération. Vibration régulière, utile en linéaire, traction et verticale.','Pleine eau à proximité du fond','Linéaire, stop-and-go, traction, verticale','Brochet, sandre, perche, silure'],
 ['Pintail / finesse shad','Souple à action discrète, souvent animé par la ligne et les mouvements de canne.','Toutes couches selon montage','Drop shot, verticale, linéaire subtil','Sandre, perche, truite'],
