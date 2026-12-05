@@ -195,7 +195,7 @@ textarea:focus{outline:0;border-color:var(--red)}
  <div class="hint" id="mh">Touche la carte pour ajouter un spot de pêche.</div></section>
 <section class="screen" id="sci"><div class="hd"><button class="back" data-home>‹</button><h2 style="font-size:26px">Score indice météo</h2></div>
  <div class="srch"><input id="sicity" placeholder="Ville du spot…" autocomplete="off"><button class="btn" id="sigo">OK</button></div>
- <div id="sires"></div><div class="chips" id="sispots"></div><div class="chips" id="sidays"></div><div id="siout"><div class="hint">Cherche une ville ou choisis un de tes spots.</div></div></section>
+ <div id="sires"></div><div class="chips" id="sispots"></div><div class="chips" id="sidays"></div><div class="hint" style="text-align:left">Prévisions disponibles jusqu’à 14 jours. Plus l’échéance est lointaine, plus la météo peut évoluer : considère les derniers jours comme une tendance indicative.</div><div id="siout"><div class="hint">Cherche une ville ou choisis un de tes spots.</div></div></section>
 <section class="screen help-screen" id="help">
  <div class="hd"><button class="back" data-home aria-label="Retour à l’accueil">‹</button><h2 style="font-size:27px">Comment ça marche ?</h2></div>
  <div class="help-intro">🎣 <b>Piscato</b> t’aide à préparer une session, choisir une approche et garder une trace de tes prises. Les scores servent à comparer des scénarios : ils ne prédisent pas avec certitude les touches.</div>
@@ -1074,7 +1074,7 @@ $('sigo').onclick=()=>search('sicity','sires',g=>setSI({name:g.name,lat:g.lat,lo
 $('sicity').onkeydown=ev=>{if(ev.key==='Enter')$('sigo').click()};
 async function loadSI(){
  const tok=SI;$('siout').innerHTML='<div class="hint">Calcul des indices…</div>';
- try{const j=await fetchJSON(`https://api.open-meteo.com/v1/forecast?latitude=${SI.lat}&longitude=${SI.lon}&hourly=temperature_2m,pressure_msl,wind_speed_10m,wind_direction_10m,cloud_cover,precipitation,weather_code&daily=sunrise,sunset&wind_speed_unit=kmh&past_days=1&forecast_days=7&timezone=auto`);
+ try{const j=await fetchJSON(`https://api.open-meteo.com/v1/forecast?latitude=${SI.lat}&longitude=${SI.lon}&hourly=temperature_2m,pressure_msl,wind_speed_10m,wind_direction_10m,cloud_cover,precipitation,weather_code&daily=sunrise,sunset&wind_speed_unit=kmh&past_days=1&forecast_days=14&timezone=auto`);
   if(!j.hourly||!Array.isArray(j.hourly.time)||!j.daily||!Array.isArray(j.daily.time))throw new Error('Données météo incomplètes');
   if(tok!==SI)return;if(!j.hourly||!Array.isArray(j.hourly.time)||!j.daily||!Array.isArray(j.daily.time)||!Array.isArray(j.daily.sunrise)||!Array.isArray(j.daily.sunset))throw new Error('Données météo incomplètes');SJ=j;drawSIchips();drawSI()}
  catch(_){$('siout').innerHTML='<div class="note">Impossible de charger les données (connexion ?).</div>'}
