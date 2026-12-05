@@ -8,7 +8,11 @@ Les neuf liens ci-dessous renvoient vers les fiches espèces de l’Observatoire
 
 - Brochet : https://www.observatoire-poissons-seine-normandie.fr/poissons/brochet/
 - Sandre : https://www.observatoire-poissons-seine-normandie.fr/poissons/sandre/
-- Perche : https://www.observatoire-poissons-seine-normandie.fr/poissons/perche/
+- Perche : https://www.observatoire-poissons-seine-normandie.fr/poissons/perche/ (à croiser pour la reproduction avec les références ci-dessous, car sa mention d'une reproduction automnale diverge d'autres sources)
+- Fédération de pêche de l’Allier, perche et frai de mars à mai : https://www.federation-peche-allier.fr/project/perche/
+- Fédération de pêche Dordogne, ponte de février à avril : https://www.federationpechedordogne.fr/poisson/perche/
+- DORIS, reproduction en avril : https://doris.ffessm.fr/Especes/Perca-fluviatilis-Perche-330
+- Thèse universitaire sur la variabilité géographique du frai (mars à juin selon les populations) : https://docnum.univ-lorraine.fr/public/DDOC_T_2014_0265_BEN_AMMAR.pdf
 - Black-bass : https://www.observatoire-poissons-seine-normandie.fr/poissons/achigan-a-grande-bouche/
 - Silure glane : https://www.observatoire-poissons-seine-normandie.fr/poissons/silure-glane/
 - Truite fario : https://www.observatoire-poissons-seine-normandie.fr/poissons/la-truite-fario/
@@ -35,7 +39,7 @@ Prédateur piscivore d'affût, associé aux eaux calmes ou lentes et aux structu
 Percidé adapté à une large gamme de milieux, notamment les rivières, canaux, lacs et retenues. Il fréquente les secteurs présentant des postes, des cassures et des zones de tenue ; la profondeur occupée varie selon la saison, l'oxygène, la lumière et le fourrage. Il est principalement piscivore à l'âge adulte. La reproduction et les comportements de garde du nid dépendent des conditions thermiques locales : ne pas afficher une date nationale unique comme règle absolue.
 
 ### Perche commune — Perca fluviatilis
-Espèce adaptable, présente en eaux courantes lentes et stagnantes, souvent près des structures. Les jeunes consomment zooplancton et petits invertébrés ; les individus plus grands consomment aussi poissons et crustacés. Espèce souvent grégaire, les grands individus pouvant devenir plus solitaires. Les périodes de reproduction varient avec latitude et température.
+Espèce adaptable, présente en eaux courantes lentes et stagnantes, souvent près des structures. Les jeunes consomment zooplancton et petits invertébrés ; les individus plus grands consomment aussi poissons et crustacés. Espèce souvent grégaire, les grands individus pouvant devenir plus solitaires. La ponte est généralement printanière, souvent de mars à juin selon la latitude et la température, et se fait en rubans gélatineux fixés aux plantes, racines ou branches immergées. Une fiche de l’OPSN consultée mentionne une reproduction automnale, en contradiction avec plusieurs références fédérales, halieutiques et scientifiques ; la fiche Piscato retient donc la période printanière, mieux étayée par ces références, sans en faire une date fixe nationale.
 
 ### Black-bass — Micropterus salmoides
 Espèce introduite en France, appréciant surtout les eaux calmes ou lentes, relativement chaudes, riches en abris et végétation. Régime opportuniste : invertébrés, crustacés, amphibiens et poissons. Le mâle construit et garde un nid pendant la reproduction ; la période dépend de la température. Ne pas généraliser une température précise comme seuil absolu à tous les plans d'eau.
