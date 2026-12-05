@@ -59,7 +59,7 @@ Espèce originaire d'Amérique du Nord, introduite en France à partir de la fin
 Cyprinidé largement présent dans les rivières et certains plans d'eau connectés. Espèce opportuniste consommant des invertébrés, des éléments végétaux et des poissons selon les occasions. Il peut fréquenter les courants lents, les radiers, les bordures ombragées et les structures. Éviter de fixer une profondeur ou une température unique.
 
 ### Aspe — Leuciscus aspius (également référencé Aspius aspius dans certaines sources)
-Cyprinidé piscivore de pleine eau, particulièrement associé aux grands cours d'eau et aux zones de courant. Il chasse souvent des poissons en poursuite, parfois près de la surface. Les référentiels taxonomiques peuvent employer Leuciscus aspius ou Aspius aspius : conserver un nom principal cohérent dans l'application et documenter le synonyme.
+Cyprinidé piscivore de pleine eau, particulièrement associé aux grands cours d'eau et aux zones de courant. Il chasse souvent des poissons en poursuite, parfois près de la surface. Originaire d'Europe centrale et orientale, il a été introduit dans le bassin du Rhin puis signalé dans plusieurs grands bassins français, dont la Loire et la Seine. Sa fréquence varie fortement selon les tronçons ; les atlas piscicoles locaux doivent être consultés avant de confirmer sa présence près d'un poste. Les référentiels taxonomiques peuvent employer Leuciscus aspius ou Aspius aspius : conserver un nom principal cohérent dans l'application et documenter le synonyme.
 
 ## Règles d'affichage dans Piscato
 - Afficher « taille habituelle » séparément de « maximum documenté ».
@@ -83,6 +83,6 @@ Les fiches DORIS ont été ouvertes directement pour vérifier les valeurs affic
 - Silure : taille habituelle décrite proche de 1 m pour 10 kg ; frai mai-juin lorsque l'eau dépasse 20 °C ; longévité 15–20 ans, maximum 40 ans. https://doris.ffessm.fr/Especes/Silurus-glanis-Silure-glane-364
 - Truite arc-en-ciel : taille habituelle 20–35 cm ; tolérance thermique observée 0–26 °C et optimum 10–16 °C dans les milieux montagnards décrits ; reproduction européenne généralement en octobre-novembre selon les souches. https://doris.ffessm.fr/Especes/Oncorhynchus-mykiss-Truite-arc-en-ciel-2308
 - Chevesne : taille générale 10–30 cm, maximum 60 cm et 4 kg, âge proche de 20 ans ; frai avril-juin à partir d'environ 15 °C. https://doris.ffessm.fr/Especes/Squalius-cephalus-Chevaine-615
-- Aspe : 40–75 cm et 2–4 kg ; maximum observé 120 cm et 12 kg ; présence française documentée surtout dans le bassin du Rhin et ses affluents, où les captures restent peu nombreuses. https://doris.ffessm.fr/Especes/Leuciscus-aspius-Aspe-2994
+- Aspe : 40–75 cm et 2–4 kg ; maximum observé 120 cm et 12 kg ; présence documentée dans le bassin du Rhin et signalée dans plusieurs grands bassins, dont la Loire et la Seine ; vérifier le tronçon local. https://doris.ffessm.fr/Especes/Leuciscus-aspius-Aspe-2994
 
 Ces valeurs sont des maxima ou plages décrits par les fiches consultées, pas des tailles moyennes de prises. Pour les usages locaux et les populations de Loire, les atlas piscicoles du bassin et les fédérations départementales restent nécessaires. Les valeurs d'une fiche naturaliste ne sont pas automatiquement des records nationaux homologués.
