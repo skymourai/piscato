@@ -71,3 +71,19 @@ jobs:
           }
           console.log('9 espèces, 9 fiches biologiques, 9 calendriers, 9 photos, 46 leurres et génération des 72 stratégies vérifiés.');
           NODE
+      - name: Préparer une archive de test téléchargeable
+        uses: actions/upload-artifact@v4
+        with:
+          name: piscato-test-${{ github.sha }}
+          path: |
+            index.html
+            config.js
+            manifest.webmanifest
+            sw.js
+            logo-piscato.png
+            icons/
+            images-species/
+            confidentialite.html
+            suppression-donnees.html
+          if-no-files-found: error
+          retention-days: 14
