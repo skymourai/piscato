@@ -1,0 +1,41 @@
+name: Vérification Piscato
+
+on:
+  push:
+    branches:
+      - test-piscato-wiki-especes
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check-inline-javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier la syntaxe JavaScript intégrée à index.html
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+          if (!scripts.length) throw new Error('Aucun script JavaScript trouvé dans index.html');
+          scripts.forEach((match, index) => {
+            const source = match[1].trim();
+            if (!source) return;
+            new vm.Script(source, { filename: `index.html:inline-script-${index + 1}.js` });
+          });
+          console.log(`${scripts.length} blocs script examinés : syntaxe valide.`);
+          NODE
+      - name: Vérifier la présence des neuf fiches espèces
+        run: |
+          for fish in "Brochet" "Sandre" "Perche" "Black-bass" "Silure" "Truite fario" "Truite arc-en-ciel" "Chevesne" "Aspe"; do
+            grep -q "$fish" index.html || { echo "Espèce absente : $fish"; exit 1; }
+          done
+          echo "Les neuf espèces sont présentes."
