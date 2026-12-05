@@ -1188,7 +1188,7 @@ const speciesData=[
 {n:"Chevesne",s:"Squalius cephalus",img:"chevesne.jpg",emoji:"🐟",desc:"Cyprinidé méfiant et opportuniste, fréquent dans les rivières et les eaux courantes.",hab:"Rivières, canaux et grands ruisseaux ; courants lents, radiers, piles, arbres et zones ombragées.",diet:"Insectes, fruits tombés à l’eau, végétaux, invertébrés et petits poissons.",fish:"Petits minnows, crankbaits, leurres souples fins, micro-cuillères et leurres de surface.",method:"Approche discrète, petits leurres et animations naturelles ; viser les bordures, ombres et veines lentes.",},
 {n:"Aspe",s:"Leuciscus aspius",img:"aspe.jpg",emoji:"🐟",desc:"Cyprinidé piscivore très rapide, chasseur de pleine eau et de surface.",hab:"Grands cours d’eau, fleuves et certains lacs ; courants soutenus, radiers, zones de chasse et remous.",diet:"Principalement poissons, souvent capturés lors de chasses rapides en surface ou pleine eau.",fish:"Minnows, stickbaits, leurres de surface, petits poissons nageurs et leurres métalliques.",method:"Repérer les chasses ; lancer au-delà de la zone active puis ramener rapidement, avec variations de vitesse."}
 ];
-const $=id=>document.getElementById(id);
+
 const speciesReferences={
 'Brochet':[
  {label:'DORIS / FFESSM — Brochet',url:'https://doris.ffessm.fr/Especes/Esox-lucius-Brochet-366'},
@@ -1345,7 +1345,7 @@ for(const sp of species){
   }
  }
 }
-const $=id=>document.getElementById(id);
+
 function strategyAdaptation(x){
  const val=id=>$(id)?.value||'';
  const water=val('strategyWater'),temp=val('strategyTemp'),clarity=val('strategyClarity'),current=val('strategyCurrent'),approach=val('strategyApproach'),activity=val('strategyActivity'),habitat=val('strategyHabitat'),depth=val('strategyDepth'),forage=val('strategyForage'),light=val('strategyLight');
