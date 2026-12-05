@@ -1391,11 +1391,63 @@ function strategyAdaptation(x){
  if(!out.length)out.push('Précise un poste, une profondeur ou le fourrage observé pour affiner ce conseil. Les éléments inconnus restent inconnus : Piscato ne les devine pas.');
  return out.join(' ');
 }
+function strategyCompatibility(x){
+ const val=id=>$('strategy'+id)?.value||'';
+ const cues=(x.depth+' '+x.lure+' '+x.technique+' '+x.animation+' '+x.why+' '+x.conditions).toLowerCase();
+ const tests=[];
+ const add=(id,weight,patterns)=>{const v=val(id);if(!v)return;const re=patterns[v];if(re)tests.push({weight,match:re.test(cues)})};
+ add('Habitat',2,{
+  weeds:/herbier|v[eé]g[eé]t|n[eé]nuphar|frog|anti-herbe/,
+  wood:/bois|pile|obstacle|branche|structure|texas|creature|craw/,
+  dropoff:/cassure|fosse|chenal|fond|verticale|drop shot|jig/,
+  current:/courant|veine|radier|amorti|stream|rivière|fleuve/,
+  flat:/plateau|haut-fond|haut fond|banc|zone peu profonde/,
+  shade:/ombre|ombrag|abri|couvert|sous branche/
+ });
+ add('Depth',2,{
+  surface:/surface|topwater|frog|popper|stickbait|buzzbait|wakebait|propbait/,
+  shallow:/bordure|herbier|peu profond|surface|0.?1.?m|1.?2.?m|frog|stickbait|spinnerbait/,
+  mid:/mi-eau|inter-couche|intercouche|2.?4.?m|2.?5.?m|swimbait|jerkbait|crankbait|shad/,
+  deep:/fond|fosse|cassure|chenal|profond|verticale|drop shot|football jig|lame vibrante|deep diver/
+ });
+ add('Forage',2,{
+  fry:/pintail|finesse|micro|grub|petit|3–5|3–7|4–7|5–8|2–5|alevin/,
+  whitefish:/shad|swimbait|glidebait|jerkbait|minnow|gros|12–|15–|18–|poisson/,
+  crayfish:/craw|creature|créature|écrevisse|texas|carolina|jika|cheburashka|rubber jig|football jig|worm/,
+  mixed:/shad|poisson|crankbait|cuillère|spinnerbait|leurre/
+ });
+ add('Activity',1.5,{
+  feeding:/surface|chasse|rapide|power|spinnerbait|chatterbait|lipless|crankbait|stickbait|jerkbait|linéaire/,
+  follows:/twitch|jerk|pause|suspending|stop-and-go|stop and go|finesse|pintail/,
+  quiet:/lent|pause|drop shot|ned rig|verticale|micro-jig|finesse|deadstick|grattage|petits bonds/
+ });
+ add('Light',1,{
+  bright:/ombre|ombrag|herbier|fond|cassure|abri|discr[eè]t|naturel/,
+  soft:/surface|bordure|chasse|contraste|vibrat|leurre mobile/,
+  dark:/surface|bordure|chasse|contraste|vibrat|silhouette/
+ });
+ add('Water',1.5,{
+  river:/courant|veine|radier|chenal|amorti|bordure|fleuve|rivière|ruisseau/,
+  stream:/courant|veine|radier|amorti|ruisseau|petit cours d'eau/,
+  lake:/plateau|cassure|fosse|herbier|pleine eau|lac|retenue/,
+  pond:/herbier|bordure|plateau|faible profondeur|étang/,
+  canal:/chenal|pile|écluse|berge|canal|cassure/
+ });
+ if(!tests.length)return {score:null,matched:0,total:0};
+ const total=tests.reduce((n,t)=>n+t.weight,0),matched=tests.reduce((n,t)=>n+(t.match?t.weight:0),0);
+ return {score:Math.round(100*matched/total),matched:tests.filter(t=>t.match).length,total:tests.length};
+}
 function renderStrategies(){
  const fsp=$('strategySpecies').value,fs=$('strategySeason').value;
- const rows=strategies.filter(x=>(!fsp||x.species===fsp)&&(!fs||x.season===fs));
- $('strategyCount').textContent=rows.length+' plans disponibles · '+rows.length/2+' combinaisons espèce / saison. Sélectionne une espèce et une saison pour comparer son Plan A et son Plan B.';
- $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span></div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p><h3>Adaptation aux conditions</h3><p>${strategyAdaptation(x)}</p></article>`).join('');
+ const all=strategies.filter(x=>(!fsp||x.species===fsp)&&(!fs||x.season===fs));
+ const rows=all.map(x=>({...x,fit:strategyCompatibility(x)})).sort((a,b)=>{
+  if(a.fit.score===null&&b.fit.score===null)return a.species.localeCompare(b.species)||a.season.localeCompare(b.season)||a.plan.localeCompare(b.plan);
+  if(a.fit.score===null)return 1;if(b.fit.score===null)return -1;
+  return b.fit.score-a.fit.score||a.species.localeCompare(b.species)||a.season.localeCompare(b.season)||a.plan.localeCompare(b.plan);
+ });
+ const hasFit=rows.some(x=>x.fit.score!==null);
+ $('strategyCount').textContent=rows.length+' plans affichés · '+rows.length/2+' combinaisons espèce / saison'+(hasFit?' · classés par correspondance indicative aux critères renseignés.':' · renseigne un poste, une profondeur, un fourrage ou une activité pour obtenir un classement contextuel.');
+ $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span>${x.fit.score===null?'':'<span class="chip">Correspondance indicative · '+x.fit.score+' %</span>'}</div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p><h3>Adaptation aux conditions</h3><p>${strategyAdaptation(x)}</p></article>`).join('');
  $('strategyResults').querySelectorAll('[data-fish-link]').forEach(b=>b.onclick=()=>window.PiscatoOpenSpecies(b.dataset.fishLink));
  $('strategyResults').querySelectorAll('[data-lure-link]').forEach(b=>b.onclick=()=>window.PiscatoOpenLure(b.dataset.lureLink));
 }
