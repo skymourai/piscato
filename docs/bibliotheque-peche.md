@@ -11,7 +11,7 @@ Les anciennes captures dont le champ poisson vaut « Truite » restent inchangé
 La matrice contient 72 fiches de travail : 9 espèces × 4 saisons × 2 plans.
 Chaque fiche comprend une approche, un leurre, une indication de taille, une règle d'ajustement du poids et de la couleur, une zone, une animation, une justification et un déclencheur de changement.
 
-Important : ces fiches constituent une base de stratégie et non 72 prescriptions universelles. Les tailles et grammages doivent être affinés selon la profondeur réelle, le courant, la densité du fourrage, le matériel et les conditions du jour. Les températures, la transparence, la pression atmosphérique, le vent, la luminosité et le type de poste devront être intégrés à une prochaine version de la matrice.
+Important : ces fiches constituent une base de stratégie et non 72 prescriptions universelles. Les tailles et grammages doivent être affinés selon la profondeur réelle, le courant, la densité du fourrage, le matériel et les conditions du jour. La première interface propose déjà des filtres pour le milieu, la température, la clarté, le courant, la pêche du bord ou en bateau et l'activité observée. Ces paramètres ajoutent des conseils d'adaptation contextuels ; ils ne changent pas encore automatiquement le couple Plan A / Plan B. La pression atmosphérique, le vent, la luminosité, la profondeur mesurée et le fourrage observé devront être intégrés à une prochaine version plus experte.
 
 ## Wiki des leurres
 Le Wiki initial présente 46 familles et montages artificiels. Piscato reste exclusivement orienté pêche aux leurres.
