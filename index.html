@@ -1489,7 +1489,36 @@ $('calendarTempClear').onclick=()=>{$('calendarTemp').value='';renderCalendar()}
 renderCalendar();
 
 renderLures();
-window.PiscatoOpenLure=(name)=>{show('lure-wiki');renderLures();const card=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>v.dataset.lure===name);if(card)card.click()};
+window.PiscatoOpenLure=(name)=>{
+ show('lure-wiki');renderLures();
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ const n=norm(name);
+ const aliases=[
+  [/big shad|big soft|gros leurre souple/,'Big softbait / gros leurre souple'],
+  [/swimbait articule|articulated/,'Swimbait articulé'],
+  [/glidebait|swimbait/,'Glidebait / swimbait'],
+  [/pintail|finesse shad/,'Pintail / finesse shad'],
+  [/shad|paddle tail/,'Shad / paddle tail'],
+  [/creature|craw/,'Creature / craw'],
+  [/drop shot/,'Drop shot'],[/ned rig|ned/,'Ned rig'],
+  [/texas/,'Texas rig'],[/carolina/,'Carolina rig'],[/wacky/,'Wacky rig'],[/neko/,'Neko rig'],
+  [/free rig/,'Free rig'],[/jika/,'Jika rig'],[/cheburashka/,'Cheburashka'],[/split shot/,'Split shot'],[/weightless/,'Weightless'],
+  [/jerkbait|minnow/,'Jerkbait / minnow'],[/crankbait/,'Crankbait'],
+  [/spinnerbait/,'Spinnerbait'],[/chatterbait/,'Chatterbait'],[/buzzbait/,'Buzzbait'],
+  [/frog/,'Frog'],[/popper/,'Popper'],[/stickbait/,'Stickbait'],[/propbait/,'Propbait'],
+  [/lame vibrante|blade bait/,'Lame vibrante'],[/spin tail/,'Spin tail'],
+  [/cuillere tournante|inline spinner/,'Cuillère tournante'],[/cuillere ondulante|spoon/,'Cuillère ondulante'],
+  [/metal jig/,'Metal jig'],[/swim jig/,'Swim jig'],[/micro.?jig/,'Micro-jig'],
+  [/jig head|tete plombee/,'Jig head / tête plombée'],[/sabot|football head/,'Sabot / football head'],
+  [/verticale/,'Verticale'],[/rubber jig|football jig|jig/,'Rubber jig / football jig'],
+  [/tube/,'Tube'],[/grub|twister/,'Grub / twister'],[/slug/,'Slug'],[/worm/,'Worm / finesse worm']
+ ];
+ let target=name;
+ const exact=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>norm(v.dataset.lure)===n);
+ if(!exact){const found=aliases.find(([re])=>re.test(n));if(found)target=found[1]}
+ const card=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>norm(v.dataset.lure)===norm(target));
+ if(card)card.click();
+};
 $('nstrategies').onclick=()=>{show('strategy-library');renderStrategies()};
 $('nlures').onclick=()=>show('lure-wiki');
 $('strategyBack').onclick=()=>show('home');$('lureBack').onclick=()=>show('home');
