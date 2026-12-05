@@ -1,5 +1,5 @@
 name: Deploy Piscato to GitHub Pages
-# Chaque publication doit partir d'une nouvelle exécution (un seul artefact github-pages par run).
+# Déploiement propre : cette modification déclenche un nouveau run avec un artefact unique.
 on:
   push:
     branches: ["main"]
