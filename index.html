@@ -683,29 +683,41 @@ $('back').onclick=()=>{if(st>0){st--;render()}else show('home')};$('next').oncli
  if(s.type==='sortiedate'&&!S.date)return toast('Choisis la date de ta sortie');
  if(st<VS().length-1){st++;render()}else F.done()};
 function simpleSpeciesAdvice(sk, eau, pression, vent, dateText){
- // Heuristique explicite et volontairement indicative : ce n’est pas un modèle de probabilité de capture.
- const scores={Sandre:0,Perche:0,Brochet:0}, reasons={Sandre:[],Perche:[],Brochet:[]};
- const add=(sp,n,why)=>{scores[sp]+=n;if(why&&!reasons[sp].includes(why))reasons[sp].push(why)};
+ // Classement indicatif des neuf espèces. Les facteurs météo seuls ne permettent
+ // ni de prédire une capture ni de remplacer l'observation du milieu.
+ const names=['Brochet','Sandre','Perche','Black-bass','Silure','Truite fario','Truite arc-en-ciel','Chevesne','Aspe'];
+ const scores=Object.fromEntries(names.map(n=>[n,0]));
+ const reasons=Object.fromEntries(names.map(n=>[n,[]]));
+ const add=(sp,n,why)=>{scores[sp]+=n;if(why&&n>0&&!reasons[sp].includes(why))reasons[sp].push(why)};
  const month=dateText?Number(dateText.slice(5,7)):new Date().getMonth()+1;
  const season=month===12||month<=2?'hiver':month<=5?'printemps':month<=8?'été':'automne';
- if(['Couvert','Orageux / Sombre'].includes(sk)){add('Sandre',1.2,'luminosité réduite');add('Brochet',.7,'ciel couvert ou sombre');add('Perche',.2,'conditions peu lumineuses')}
- else {add('Perche',.8,'forte luminosité');add('Brochet',.3,'conditions ensoleillées')}
- if(eau==='Teintée / Thé'){add('Sandre',1.1,'eau teintée');add('Brochet',.8,'visibilité réduite');add('Perche',.2,'eau teintée')}
- if(eau==='Très trouble'){add('Sandre',1.2,'eau très trouble');add('Brochet',.9,'eau très trouble');add('Perche',-.2,'visibilité très réduite')}
- if(eau==='Claire'){add('Perche',.7,'eau claire');add('Brochet',.3,'eau claire');add('Sandre',.1,'eau claire')}
- if(eau==='Verte / algues'){add('Sandre',.8,'eau verte / algues et visibilité réduite');add('Brochet',.55,'eau verte / algues et postes couverts');add('Perche',.15,'eau verte / algues');}
- if(['Chute brutale','Baisse modérée'].includes(pression)){add('Sandre',.9,'pression en baisse');add('Brochet',.4,'pression en baisse')}
- if(pression==='Stable'||pression==='Hausse'){add('Perche',.35,'pression stable ou en hausse');add('Brochet',.25,'pression stable ou en hausse')}
- if(vent==='Modéré'){add('Brochet',.45,'vent modéré');add('Sandre',.3,'vent modéré');add('Perche',.25,'vent modéré')}
- if(vent==='Fort'){add('Brochet',.55,'vent fort');add('Sandre',.35,'vent fort');add('Perche',-.1,'vent fort')}
- if(vent==='Faible'){add('Perche',.35,'vent faible');add('Sandre',.15,'vent faible')}
- if(['printemps','automne'].includes(season)){add('Brochet',.55,`période ${season}`);add('Sandre',.35,`période ${season}`);add('Perche',.25,`période ${season}`)}
- if(season==='été'){add('Perche',.45,'période estivale');add('Sandre',.25,'période estivale')}
- if(season==='hiver'){add('Sandre',.5,'période hivernale');add('Brochet',.2,'période hivernale')}
+ const seasonal={
+  'Brochet':{printemps:1,été:.35,automne:1,hiver:.25},
+  'Sandre':{printemps:.55,été:.45,automne:.8,hiver:1},
+  'Perche':{printemps:.8,été:.8,automne:.65,hiver:.25},
+  'Black-bass':{printemps:.65,été:1,automne:.65,hiver:.1},
+  'Silure':{printemps:.35,été:1,automne:.7,hiver:.1},
+  'Truite fario':{printemps:1,été:.25,automne:.8,hiver:.4},
+  'Truite arc-en-ciel':{printemps:.8,été:.35,automne:.65,hiver:.55},
+  'Chevesne':{printemps:.7,été:.9,automne:.65,hiver:.25},
+  'Aspe':{printemps:.65,été:1,automne:.75,hiver:.15}
+ };
+ for(const sp of names){const v=seasonal[sp][season];add(sp,v,v>=.8?'période généralement favorable':v<=.2?'activité souvent plus limitée à cette saison':'activité possible selon le milieu')}
+ if(['Couvert','Orageux / Sombre'].includes(sk)){
+  add('Sandre',.45,'luminosité réduite');add('Brochet',.3,'ciel couvert');add('Silure',.2,'faible luminosité');add('Black-bass',.15,'lumière atténuée');
+ }else{add('Perche',.2,'forte luminosité');add('Chevesne',.15,'bonne visibilité')}
+ if(eau==='Teintée / Thé'){add('Sandre',.55,'eau teintée');add('Brochet',.4,'visibilité réduite');add('Silure',.2,'eau teintée')}
+ else if(eau==='Très trouble'){add('Sandre',.55,'eau très trouble');add('Brochet',.35,'eau très trouble');add('Silure',.35,'eau très trouble');add('Perche',-.1,'visibilité très réduite');add('Truite fario',-.15,'eau très chargée')}
+ else if(eau==='Claire'){add('Perche',.25,'eau claire');add('Truite fario',.2,'eau claire');add('Chevesne',.2,'eau claire');add('Aspe',.15,'bonne visibilité')}
+ else if(eau==='Verte / algues'){add('Sandre',.4,'visibilité réduite');add('Brochet',.3,'postes couverts');add('Silure',.2,'eau teintée')}
+ if(['Chute brutale','Baisse modérée'].includes(pression)){add('Sandre',.35,'pression en baisse');add('Brochet',.2,'pression en baisse')}
+ else if(pression==='Stable'||pression==='Hausse'){add('Perche',.1,'pression stable ou en hausse');add('Black-bass',.1,'pression stable ou en hausse')}
+ if(vent==='Modéré'){add('Brochet',.2,'vent modéré');add('Sandre',.15,'surface légèrement ridée');add('Aspe',.15,'vent modéré')}
+ else if(vent==='Fort'){add('Brochet',.2,'vent soutenu');add('Silure',.1,'conditions remuées');add('Perche',-.1,'vent fort pouvant compliquer la présentation')}
+ else if(vent==='Faible'){add('Perche',.1,'vent faible');add('Chevesne',.1,'surface calme')}
  const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
  const best=ranked[0][0],second=ranked[1][0];
- const why=reasons[best].slice(0,3);
- return {best,second,why,season};
+ return {best,second,why:reasons[best].slice(0,3),season,ranked};
 }
 function result(){
  const sk=S.ciel==='Auto'?S.cielA:S.ciel;
