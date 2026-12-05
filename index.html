@@ -1433,6 +1433,27 @@ function strategyCompatibility(x){
   pond:/herbier|bordure|plateau|faible profondeur|étang/,
   canal:/chenal|pile|écluse|berge|canal|cassure/
  });
+ add('Temp',1,{
+  cold:/hiver|eau froide|lent|longues pauses|profondeur|fosse/,
+  mild:/printemps|automne|transition|tempérée|fourrage/,
+  warm:/été|eau chaude|oxygén|ombre|aube|crépuscule/
+ });
+ add('Clarity',1,{
+  clear:/naturel|discret|eau claire|translucide|silhouette discrète/,
+  tinted:/contraste|vibration|eau teintée|chartreuse|flash/,
+  muddy:/trouble|vibration|fort signal|contraste|silhouette/,
+  green:/herbier|végétation|algue|anti-herbe|contraste/
+ });
+ add('Current',1,{
+  still:/eau calme|lac|étang|plateau|verticale|finesse/,
+  light:/courant faible|dérive|bordure|petit lest/,
+  medium:/courant|veine|amorti|radier|chenal/,
+  strong:/courant fort|courant soutenu|amorti|refuge|lest|cassure/
+ });
+ add('Approach',0.8,{
+  shore:/bordure|berge|rive|lancer|herbier|bord/,
+  boat:/verticale|fosse|chenal|cassure|pleine eau|dérive|sonde/
+ });
  if(!tests.length)return {score:null,matched:0,total:0};
  const total=tests.reduce((n,t)=>n+t.weight,0),matched=tests.reduce((n,t)=>n+(t.match?t.weight:0),0);
  return {score:Math.round(100*matched/total),matched:tests.filter(t=>t.match).length,total:tests.length};
@@ -1446,7 +1467,7 @@ function renderStrategies(){
   return b.fit.score-a.fit.score||a.species.localeCompare(b.species)||a.season.localeCompare(b.season)||a.plan.localeCompare(b.plan);
  });
  const hasFit=rows.some(x=>x.fit.score!==null);
- $('strategyCount').textContent=rows.length+' plans affichés · '+rows.length/2+' combinaisons espèce / saison'+(hasFit?' · classés par correspondance indicative aux critères renseignés.':' · renseigne un poste, une profondeur, un fourrage ou une activité pour obtenir un classement contextuel.');
+ $('strategyCount').textContent=rows.length+' plans affichés · '+rows.length/2+' combinaisons espèce / saison'+(hasFit?' · classés par correspondance indicative aux critères renseignés.':' · renseigne plusieurs critères (milieu, température, clarté, courant, approche, poste, profondeur, fourrage, activité ou lumière) pour obtenir un classement contextuel.');
  $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span>${x.fit.score===null?'':'<span class="chip">Correspondance indicative · '+x.fit.score+' %</span>'}</div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p><h3>Adaptation aux conditions</h3><p>${strategyAdaptation(x)}</p></article>`).join('');
  $('strategyResults').querySelectorAll('[data-fish-link]').forEach(b=>b.onclick=()=>window.PiscatoOpenSpecies(b.dataset.fishLink));
  $('strategyResults').querySelectorAll('[data-lure-link]').forEach(b=>b.onclick=()=>window.PiscatoOpenLure(b.dataset.lureLink));
