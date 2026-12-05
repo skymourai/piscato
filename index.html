@@ -1178,7 +1178,45 @@ const profiles={
 };
 const rationale=['Les poissons exploitent les postes de transition et les premières zones de nourriture active.','La chaleur et la luminosité déplacent souvent l’activité vers les ombres, les couches fraîches et les périodes courtes.','Le fourrage et les prédateurs se regroupent ; prospecter les cassures et les zones de chasse devient pertinent.','L’activité peut ralentir : réduire la vitesse, insister sur les zones de tenue et allonger les pauses.'];
 const strategies=[];
-for(const sp of species){for(let si=0;si<4;si++){const p=profiles[sp][si];strategies.push({species:sp,season:seasonNames[si],plan:'A',technique:p[0],lure:p[0],size:'Adapter la taille au fourrage observé',weight:'Choisir le poids pour atteindre la profondeur sans perdre le contrôle',color:'Naturelle en eau claire ; contrastée ou sombre en eau teintée, à ajuster au fourrage',depth:p[2],animation:p[3],why:rationale[si],conditions:'À privilégier si les poissons sont présents dans cette couche et si le leurre reste contrôlable.',change:'Si aucune touche ni signe d’activité après plusieurs passages, changer de profondeur ou de famille de leurre.'},{species:sp,season:seasonNames[si],plan:'B',technique:p[4],lure:p[4],size:'Réduire ou augmenter selon la taille des proies',weight:'Alléger en eau peu profonde ou calme ; alourdir si courant ou profondeur l’exigent',color:'Changer de contraste avant de multiplier les couleurs proches',depth:p[6],animation:p[7],why:'Approche alternative qui change la signature vibratoire, la vitesse ou la présentation du plan A.',conditions:'À utiliser si le plan A ne déclenche pas de réaction ou si les poissons suivent sans attaquer.',change:'Si les poissons restent inactifs, ralentir encore et passer à une présentation finesse ou verticale selon le poste.'});}}
+const strategyRanges={
+'Brochet':{a:'12–20 cm',b:'15–25 cm',w:'10–30 g de tête plombée selon profondeur et courant'},
+'Sandre':{a:'8–12 cm',b:'5–10 cm',w:'5–14 g au posé/linéaire ; 10–25 g en verticale profonde ou courant'},
+'Perche':{a:'5–8 cm',b:'3–7 cm',w:'2–7 g en finesse ; 5–12 g si profondeur ou courant'},
+'Black-bass':{a:'7–12 cm',b:'5–10 cm',w:'3–10 g en finesse ; 7–14 g pour jig ou montage plus dense'},
+'Silure':{a:'18–25 cm',b:'15–25 cm',w:'20–60 g indicatifs, à adapter fortement au courant et à la profondeur'},
+'Truite fario':{a:'4–7 cm',b:'3–5 cm',w:'Leurre souvent non plombé ; 1–5 g pour petit leurre souple ou micro-jig'},
+'Truite arc-en-ciel':{a:'3–7 cm',b:'3–5 cm',w:'Leurre souvent non plombé ; 1–5 g pour petit leurre souple ou micro-jig'},
+'Chevesne':{a:'3–6 cm',b:'2–5 cm',w:'Leurre non plombé ou 1–3 g en finesse'},
+'Aspe':{a:'6–10 cm',b:'5–8 cm',w:'Leurre souvent non plombé ; 5–18 g selon distance, courant et profondeur'}
+};
+function strategyAdvice(sp,si,plan,lure){
+ const r=strategyRanges[sp]||strategyRanges['Perche'];
+ const soft=/(shad|pintail|slug|worm|creature|craw|tube|souple|ned|jig|drop shot|texas|carolina|wacky|neko|micro-jig|verticale)/i.test(lure);
+ const surface=/(frog|popper|stickbait|buzzbait|surface)/i.test(lure);
+ const hard=/(jerkbait|minnow|crankbait|swimbait|glidebait|cuillère|spinnerbait|chatterbait|spin tail|lame vibrante)/i.test(lure);
+ let weight=soft?r.w:surface?'Leurre non plombé ; contrôler la dérive et la vitesse de récupération':hard?'Poids intégré au leurre ; choisir une densité/profondeur de nage adaptée au poste':'Lest à ajuster pour garder le contact sans labourer le fond';
+ if(/drop shot/i.test(lure)) weight='Plomb terminal indicatif : 5–14 g en eau calme, davantage si profondeur ou courant ; garder le leurre décollé du fond';
+ if(/verticale/i.test(lure)) weight='Tête plombée indicative : 10–25 g, juste assez pour contrôler la descente et rester près du fond';
+ const size=plan==='A'?r.a:r.b;
+ const seasonal=[
+  'Printemps : prospecter les zones de transition et les bordures qui se réchauffent ; vérifier la température réelle et éviter de supposer que toute la masse d’eau est active.',
+  'Été : privilégier les fenêtres de faible luminosité et les zones oxygénées ; ralentir ou changer de couche si la chaleur réduit l’activité.',
+  'Automne : suivre les concentrations de fourrage et tester les cassures ; augmenter la taille seulement si les proies observées le justifient.',
+  'Hiver : réduire souvent la vitesse et insister sur les postes de tenue ; les poissons peuvent rester actifs, mais les fenêtres d’alimentation sont plus courtes.'
+ ];
+ const contrast='Eau claire : teintes naturelles et silhouette discrète. Eau teintée ou faible lumière : contraste plus marqué et signal vibratoire lisible.';
+ const trigger=plan==='A'?'Après plusieurs passages sans suivi ni touche, changer d’abord la profondeur ou l’angle, puis passer au plan B.':'Si le plan B ne déclenche rien, vérifier la présence de poissons/fourrage, puis changer de zone plutôt que d’insister.';
+ return {size,weight,conditions:seasonal[si]+' '+contrast+' Adapter au courant, à la visibilité et au fourrage réellement observés.',change:trigger};
+}
+for(const sp of species){
+ for(let si=0;si<4;si++){
+  const p=profiles[sp][si];
+  for(const plan of ['A','B']){
+   const lure=plan==='A'?p[0]:p[4], advice=strategyAdvice(sp,si,plan,lure);
+   strategies.push({species:sp,season:seasonNames[si],plan,technique:lure,lure,size:advice.size,weight:advice.weight,color:'Naturelle proche du fourrage en eau claire ; plus contrastée en eau teintée ou faible lumière. Tester une seule variable à la fois.',depth:plan==='A'?p[2]:p[6],animation:plan==='A'?p[3]:p[7],why:plan==='A'?rationale[si]:'Plan volontairement différent : modifier la silhouette, le signal ou la présentation pour provoquer une réaction différente.',conditions:advice.conditions,change:advice.change});
+  }
+ }
+}
 const $=id=>document.getElementById(id);
 function renderStrategies(){
  const fsp=$('strategySpecies').value,fs=$('strategySeason').value;
