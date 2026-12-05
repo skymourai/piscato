@@ -3,15 +3,26 @@
 Version de travail du 5 décembre 2026. Ce document sert de garde-fou éditorial pour les fiches de Piscato. Les valeurs sont des ordres de grandeur issus de sources identifiées ; elles ne doivent pas être présentées comme des records nationaux officiels ni comme des limites absolues.
 
 ## Références générales
-- Fédération de pêche de Seine-et-Marne, fiches carnassiers : https://www.federationpeche77.fr/5917-les-carnassiers.htm
-- Observatoire des poissons Seine-Normandie, perche : https://www.observatoire-poissons-seine-normandie.fr/poissons/perche/
-- Guide fédéral « Un pêcheur sachant pêcher », fiches d'identité des poissons : https://www.federation-peche14.fr/wp-content/uploads/2024/11/livre-un-pecheur-sachant-pecher.pdf
-- Fédération de pêche de Paris et petite couronne, liste des espèces et noms scientifiques : https://www.federation-peche-paris.fr/1096-liste-des-especes-presentes.htm
+
+Les neuf liens ci-dessous renvoient vers les fiches espèces de l’Observatoire des poissons du bassin Seine-Normandie (OPSN), consultées pour contrôler les habitats, la répartition, l’alimentation et la reproduction. Ces fiches décrivent le bassin Seine-Normandie : elles ne remplacent pas un atlas local pour confirmer la présence sur un parcours précis.
+
+- Brochet : https://www.observatoire-poissons-seine-normandie.fr/poissons/brochet/
+- Sandre : https://www.observatoire-poissons-seine-normandie.fr/poissons/sandre/
+- Perche : https://www.observatoire-poissons-seine-normandie.fr/poissons/perche/
+- Black-bass : https://www.observatoire-poissons-seine-normandie.fr/poissons/achigan-a-grande-bouche/
+- Silure glane : https://www.observatoire-poissons-seine-normandie.fr/poissons/silure-glane/
+- Truite fario : https://www.observatoire-poissons-seine-normandie.fr/poissons/la-truite-fario/
+- Truite arc-en-ciel : https://www.observatoire-poissons-seine-normandie.fr/poissons/truite-arc-en-ciel/
+- Chevesne : https://www.observatoire-poissons-seine-normandie.fr/poissons/chevesne/
+- Aspe : https://www.observatoire-poissons-seine-normandie.fr/poissons/aspe/
+
+Autres références complémentaires :
+- Portail des parcs nationaux de France, truite fario : https://parcsnationaux.fr/explorer-comprendre/faune/les-poissons/truite-fario
+- Fédération de pêche de Vendée, fiches espèces : https://federation-peche-vendee.fr/especes-et-repartitions/
+- Fédération de pêche du Var, black-bass : https://www.pechevar.fr/1959-black-bass.htm
+- Guide fédéral « Un pêcheur sachant pêcher » : https://www.federationpeche14.fr/wp-content/uploads/2024/11/livre-un-pecheur-sachant-pecher.pdf
+- Fédération de pêche de Paris et petite couronne, liste des espèces : https://www.federation-peche-paris.fr/1096-liste-des-especes-presentes.htm
 - Atlas des espèces piscicoles de la Drôme : https://www.documentation.eauetbiodiversite.fr/fr/notice/file/106055
-- Observatoire des poissons Seine-Normandie, silure : https://www.observatoire-poissons-seine-normandie.fr/poissons/silure-glane/
-- Observatoire des poissons Seine-Normandie, truite arc-en-ciel : https://www.observatoire-poissons-seine-normandie.fr/poissons/truite-arc-en-ciel/
-- Fédération de pêche de Seine-et-Marne, fiche truite arc-en-ciel : https://www.federationpeche77.fr/cms_viewFile.php?idtf=20242&path=Truite-arc-en-ciel.pdf
-- Fédération de pêche Auvergne-Rhône-Alpes, magazine régional (truite fario) : https://www.peche-auvergne-rhonealpes.fr/cms_viewFile.php?idtf=13575&path=Reseau-Peche-n-3.pdf
 - Atlas piscicole du Rhône : https://www.peche69.fr/uploads/Document/04/7345_346_2011-Atlas-de-repartition-geographique-des-especes-piscicoles-et-astacicoles-dans-le-departement-du-Rhone.pdf
 - Légifrance, décret n° 2026-464 du 8 juin 2026 concernant le silure glane : https://www.legifrance.gouv.fr/eli/decret/2026/6/8/2026-464/jo/texte
 
