@@ -393,8 +393,8 @@ const e=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").repla
  const fishThumb=(name,size=34)=>{const file=SPECIES_IMAGES[name];return file?'<img src="./images-species/'+file+'" alt="'+e(name)+'" style="width:'+size+'px;height:'+size+'px;object-fit:contain;border-radius:7px;vertical-align:middle;background:#ffffff0b;flex:0 0 auto" onerror="this.style.display=\'none\'">':''};
   window.PiscatoFishThumb=fishThumb;
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-window.PiscatoShow=show;
 window.PISCATO_SPECIES_FACTS=speciesFacts;const onHome=id==='home';const account=document.getElementById('piscato-account');const sync=document.getElementById('piscato-sync-status');if(account)account.style.display=onHome?'flex':'none';if(sync)sync.style.display=onHome?'block':'none';scrollTo(0,0)};
+window.PiscatoShow=show;
 const lab=(k,v)=>LAB[k].find(o=>o[0]===v)[2];
 
 /* ===== Sortie avancée (matrice complète) ===== */
