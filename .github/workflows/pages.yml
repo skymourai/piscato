@@ -1,4 +1,5 @@
 name: Deploy Piscato to GitHub Pages
+# Nouvelle exécution propre après un artefact dupliqué sur une tentative précédente.
 on:
   push:
     branches: ["main"]
