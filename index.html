@@ -1175,7 +1175,7 @@ function drawSI(){
 if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');reg.update();setInterval(()=>reg.update(),10*60*1000);let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});}catch(e){console.warn('PWA',e);}});}
 </script>
 <script id="piscato-species-wiki">
-(()=>{
+window.PISCATO_BOOT.then(()=>{
 const $=id=>document.getElementById(id);
 const speciesData=[
 {n:"Brochet",s:"Esox lucius",img:"brochet.jpg",emoji:"🐊",desc:"Grand prédateur d’eau douce, souvent embusqué près des structures et des herbiers.",hab:"Lacs, étangs, réservoirs, canaux et rivières lentes ; zones riches en végétation et postes d’embuscade.",diet:"Poissons principalement, avec une prédation opportuniste sur d’autres proies aquatiques.",fish:"Shads, swimbaits, jerkbaits, glidebaits, spinnerbaits, chatterbaits et leurres de surface.",method:"Prospection des bordures, récupération linéaire ou stop-and-go, pauses près des obstacles. Adapter la taille du leurre à la profondeur et au fourrage.",},
@@ -1261,11 +1261,11 @@ window.PiscatoOpenSpecies=(name)=>{window.PiscatoShow('species');renderGrid();op
 $('nspecies').onclick=()=>{window.PiscatoShow('species');renderGrid()};
 $('speciesBack').onclick=()=>window.PiscatoShow('home');
 renderGrid();
-})();
+});
 </script>
 
 <script id="piscato-matrix-lure-wiki">
-(()=>{
+window.PISCATO_BOOT.then(()=>{
 const $=id=>document.getElementById(id);
 const e=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const species=['Brochet','Sandre','Perche','Black-bass','Silure','Truite fario','Truite arc-en-ciel','Chevesne','Aspe'];
@@ -1611,5 +1611,5 @@ window.PiscatoOpenLure=(name)=>{
 $('nstrategies').onclick=()=>{window.PiscatoShow('strategy-library');renderStrategies()};
 $('nlures').onclick=()=>window.PiscatoShow('lure-wiki');
 $('strategyBack').onclick=()=>window.PiscatoShow('home');$('lureBack').onclick=()=>window.PiscatoShow('home');
-})();
+});
 </script></body></html>
