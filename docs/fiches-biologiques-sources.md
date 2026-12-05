@@ -71,3 +71,18 @@ Cyprinidé piscivore de pleine eau, particulièrement associé aux grands cours 
 - Les conseils de pêche aux leurres sont des applications pratiques et doivent être identifiés comme conseils, pas comme faits biologiques.
 - Piscato reste centré exclusivement sur les leurres artificiels.
 - Les périodes légales ne doivent jamais être déduites de la biologie seule. Elles dépendent de la catégorie piscicole, du département, du parcours et des arrêtés en vigueur.
+
+## Contrôle croisé DORIS / FFESSM — 5 décembre 2026
+
+Les fiches DORIS ont été ouvertes directement pour vérifier les valeurs affichées dans l'application. Repères confirmés :
+
+- Brochet : moyenne de 50–60 cm ; maximum rapporté 150 cm, 35 kg et 30 ans. Habitat végétalisé, eaux peu profondes et calmes ; présence signalée partout en France. https://doris.ffessm.fr/Especes/Esox-lucius-Brochet-366
+- Sandre : longueur jusqu'à 100 cm, maximum 130 cm, 20 kg et 20 ans ; frai décrit d'avril à août selon les conditions thermiques. https://doris.ffessm.fr/Especes/Sander-lucioperca-Sandre-290
+- Perche : moyenne 15–20 cm, maximum 60 cm et 4,5 kg ; longévité moyenne 6 ans, maximum 22 ans ; frai en avril dans la fiche DORIS. https://doris.ffessm.fr/Especes/Perca-fluviatilis-Perche-330
+- Black-bass : en France, maximum rapporté proche de 60 cm et 4 kg ; frai de fin printemps à mi-été autour de 18 °C. https://doris.ffessm.fr/Especes/Micropterus-salmoides-Achigan-a-grande-bouche-2778
+- Silure : taille habituelle décrite proche de 1 m pour 10 kg ; frai mai-juin lorsque l'eau dépasse 20 °C ; longévité 15–20 ans, maximum 40 ans. https://doris.ffessm.fr/Especes/Silurus-glanis-Silure-glane-364
+- Truite arc-en-ciel : taille habituelle 20–35 cm ; tolérance thermique observée 0–26 °C et optimum 10–16 °C dans les milieux montagnards décrits ; reproduction européenne généralement en octobre-novembre selon les souches. https://doris.ffessm.fr/Especes/Oncorhynchus-mykiss-Truite-arc-en-ciel-2308
+- Chevesne : taille générale 10–30 cm, maximum 60 cm et 4 kg, âge proche de 20 ans ; frai avril-juin à partir d'environ 15 °C. https://doris.ffessm.fr/Especes/Squalius-cephalus-Chevaine-615
+- Aspe : 40–75 cm et 2–4 kg ; maximum observé 120 cm et 12 kg ; présence française documentée surtout dans le bassin du Rhin et ses affluents, où les captures restent peu nombreuses. https://doris.ffessm.fr/Especes/Leuciscus-aspius-Aspe-2994
+
+Ces valeurs sont des maxima ou plages décrits par les fiches consultées, pas des tailles moyennes de prises. Pour les usages locaux et les populations de Loire, les atlas piscicoles du bassin et les fédérations départementales restent nécessaires. Les valeurs d'une fiche naturaliste ne sont pas automatiquement des records nationaux homologués.
