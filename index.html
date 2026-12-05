@@ -1237,12 +1237,13 @@ function openSpecies(name){
  <h3>Alimentation</h3><p>${d.diet}</p>
  <h3>Reproduction</h3><p>${f.repro}</p>
  <h3>Comportement et sens</h3><p>${f.senses}</p>
- <h3>Pêche aux leurres artificiels</h3><p>${d.fish}</p><p>${d.method}</p><button class="btn ghost" id="speciesLureWiki" style="margin-top:8px">Ouvrir le Wiki des leurres</button>
+ <h3>Pêche aux leurres artificiels</h3><p>${d.fish}</p><p>${d.method}</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn ghost" id="speciesStrategyWiki">Voir les stratégies pour cette espèce</button><button class="btn ghost" id="speciesLureWiki">Ouvrir le Wiki des leurres</button></div>
  <h3>Catégorie piscicole et réglementation</h3><p>${f.category}</p><div class="hint">La biologie ne détermine jamais à elle seule l’ouverture de la pêche. Les dates, tailles minimales, réserves et restrictions dépendent du département, de la catégorie piscicole et du parcours. Vérifie l’arrêté préfectoral annuel avant ta sortie.</div>
  <h3>Sources et références</h3><ul style="padding-left:20px">${(speciesReferences[name]||[{label:"Fiche de référence",url:f.source}]).map(r=>`<li style="margin:5px 0"><a href="${r.url}" target="_blank" rel="noopener" style="color:var(--acc)">${r.label} ↗</a></li>`).join("")}</ul>
  </article>`;
  $('speciesListBack').onclick=renderGrid;
  $('speciesLureWiki').onclick=()=>show('lure-wiki');
+ $('speciesStrategyWiki').onclick=()=>{show('strategy-library');$('strategySpecies').value=name;$('strategySeason').value='';renderStrategies()};
 }
 function renderGrid(){
  $('speciesGrid').innerHTML=speciesData.map(d=>`<button class="cell" data-species="${d.n}" style="text-align:left;cursor:pointer;min-width:0">
