@@ -1218,7 +1218,18 @@ const lures=[
 ['Popper','Leurre de surface à face concave qui éclabousse et « poppe ».','Surface','Twitchs, pauses','Black-bass, aspe, chevesne'],
 ['Stickbait','Leurre de surface ou subsurface à nage en zigzag.','Surface / subsurface','Walking the dog','Aspe, chevesne, black-bass'],
 ['Frog','Leurre souple ou articulé de surface conçu pour passer dans les herbiers.','Surface','Traction, pauses, walking','Brochet, black-bass'],
-['Propbait','Leurre de surface muni d’une ou plusieurs hélices.','Surface','Twitchs, récupération ponctuée de pauses','Black-bass, brochet']];
+['Propbait','Leurre de surface muni d’une ou plusieurs hélices.','Surface','Twitchs, récupération ponctuée de pauses','Black-bass, brochet'],
+['Free rig','Montage avec plomb libre qui coulisse et se sépare du leurre à la descente.','Fond et obstacles','Laisser couler, petites tirées et pauses','Black-bass, perche'],
+['Jika rig','Montage compact avec plomb fixé sous l’hameçon, adapté aux obstacles et au fond.','Fond','Petits bonds, tirées courtes et pauses','Black-bass, perche'],
+['Cheburashka','Tête plombée articulée avec lest déporté, donnant une liberté de mouvement au leurre souple.','Fond et mi-eau','Linéaire lent, grattage et relâchés','Perche, sandre, black-bass'],
+['Split shot','Montage finesse avec petit plomb pincé sur le bas de ligne.','Proche du fond','Dérive contrôlée, récupération lente','Perche, chevesne, truite'],
+['Weightless','Leurre souple monté sans lest pour une descente naturelle.','Surface à faible profondeur','Laisser couler, twitchs discrets','Black-bass, brochet, chevesne'],
+['Neko rig','Ver lesté à une extrémité pour une posture inclinée et une présentation précise.','Fond','Petits tremblements et déplacements','Black-bass, perche'],
+['Jig head / tête plombée','Hameçon plombé qui permet de contrôler la profondeur et la nage d’un leurre souple.','Toutes couches selon poids','Linéaire, traction, verticale et grattage','Sandre, perche, brochet, truite'],
+['Sabot / football head','Tête plombée élargie qui stabilise la présentation près du fond.','Fond','Grattage, petits bonds, pauses','Sandre, perche, black-bass'],
+['Verticale','Présentation sous le bateau ou depuis un poste haut, leurre contrôlé dans la colonne d’eau.','Profondeur ciblée','Petits lifts, maintien et descente contrôlée','Sandre, perche, silure'],
+['Buzzbait','Leurre à jupe et hélice conçu pour une prospection rapide de surface.','Surface','Récupération continue, accélérations','Brochet, black-bass'],
+['Micro-jig','Petit jig compact destiné aux poissons méfiants et aux présentations légères.','Fond à mi-eau','Petits bonds, dérive et pauses','Perche, truite, chevesne']];
 function renderLures(){ $('lureGrid').innerHTML=lures.map((l,i)=>`<button class="cell" data-lure="${l[0]}" style="text-align:left;cursor:pointer"><span class="chip">${i+1}</span><h3>${l[0]}</h3><p>${l[1]}</p><p><b>Profondeur :</b> ${l[2]}</p><p><b>Animation :</b> ${l[3]}</p><p><b>Espèces :</b> ${l[4]}</p></button>`).join('');$('lureGrid').querySelectorAll('[data-lure]').forEach(b=>b.onclick=()=>{const l=lures.find(v=>v[0]===b.dataset.lure);$('lureGrid').innerHTML=`<article class="cell" style="grid-column:1/-1"><button class="back" id="lureListBack">‹ Retour aux leurres</button><h2>${l[0]}</h2><p>${l[1]}</p><h3>Profondeur de nage</h3><p>${l[2]}</p><h3>Animation</h3><p>${l[3]}</p><h3>Espèces ciblées</h3><p>${l[4]}</p><p class="hint">Ajuste la taille, le poids et la vitesse à la profondeur, au courant et au fourrage. Teste un paramètre à la fois pour comprendre ce qui déclenche les touches.</p></article>`;$('lureListBack').onclick=renderLures}) }
 renderLures();
 $('nstrategies').onclick=()=>{show('strategy-library');renderStrategies()};
