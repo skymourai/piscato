@@ -39,3 +39,51 @@ jobs:
             grep -q "$fish" index.html || { echo "Espèce absente : $fish"; exit 1; }
           done
           echo "Les neuf espèces sont présentes."
+      - name: Vérifier les données, les photos et les bibliothèques
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const expected = ['Brochet', 'Sandre', 'Perche', 'Black-bass', 'Silure', 'Truite fario', 'Truite arc-en-ciel', 'Chevesne', 'Aspe'];
+          const section = (start, end) => html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)));
+          const speciesData = section('const speciesData=[', 'const speciesFacts=');
+          const facts = section('const speciesFacts=', 'const calendarProfiles=');
+          const calendar = section('const calendarProfiles=', 'function ');
+          const lureData = section('const lures=[', 'function lureGuidance');
+          const records = [...speciesData.matchAll(/\{n:"([^"]+)"/g)].map(x => x[1]);
+          if (records.length !== 9 || expected.some(name => !records.includes(name))) {
+            throw new Error('Les données de la bibliothèque espèces ne correspondent pas aux neuf espèces attendues.');
+          }
+          for (const name of expected) {
+            if (!facts.includes(name) || !calendar.includes("'" + name + "':{")) {
+              throw new Error('Fiche biologique ou calendrier manquant : ' + name);
+            }
+          }
+          const images = [...speciesData.matchAll(/img:"([^"]+)"/g)].map(x => x[1]);
+          if (images.length !== 9) throw new Error('Le nombre de photos référencées est incorrect.');
+          for (const image of images) {
+            if (!fs.existsSync('images-species/' + image)) throw new Error('Photo absente : images-species/' + image);
+          }
+          const lures = [...lureData.matchAll(/^\['/gm)].length;
+          if (lures !== 46) throw new Error('Nombre de fiches leurres inattendu : ' + lures);
+          if (!html.includes("for(const sp of species)") || !html.includes("si<4") || !html.includes("['A','B']")) {
+            throw new Error('La génération des stratégies saisonnières A/B est incomplète.');
+          }
+          console.log('9 espèces, 9 fiches biologiques, 9 calendriers, 9 photos, 46 leurres et génération des 72 stratégies vérifiés.');
+          NODE
+      - name: Préparer une archive de test téléchargeable
+        uses: actions/upload-artifact@v4
+        with:
+          name: piscato-test-${{ github.sha }}
+          path: |
+            index.html
+            config.js
+            manifest.webmanifest
+            sw.js
+            logo-piscato.png
+            icons/
+            images-species/
+            confidentialite.html
+            suppression-donnees.html
+          if-no-files-found: error
+          retention-days: 14

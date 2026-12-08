@@ -182,6 +182,7 @@ textarea:focus{outline:0;border-color:var(--red)}
  <div class="row2"><button class="btn ghost" id="create">Créer une sortie</button><button class="btn ghost" id="adv">🧠 Compagnon Pêche V2<br><span>stratégie avancée</span></button></div>
  <div class="nav nav2"><button class="btn ghost" id="nmap">🗺️ Carte</button><button class="btn ghost" id="nlog">📒 Carnet</button></div>
  <button class="btn ghost" id="nspecies">🐟 Espèces à pêcher · Wiki</button>
+ <button class="btn ghost" id="ncalendar">📅 Calendrier saisonnier</button>
  <div class="row2"><button class="btn ghost" id="nstrategies">🧠 Matrice avancée</button><button class="btn ghost" id="nlures">🧰 Wiki des leurres</button></div>
  <button class="btn ghost" id="how" style="padding:10px 12px;font-size:15px;letter-spacing:.05em">ℹ️ Comment cela fonctionne ?</button>
  <a class="btn ghost" href="https://www.tiktok.com/@skymourai" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:11px;font-size:15px">🎵 Suivre sur TikTok · @skymourai</a>
@@ -197,10 +198,30 @@ textarea:focus{outline:0;border-color:var(--red)}
 <section class="screen res" id="res"></section>
 <section class="screen res" id="fres"></section>
 <section class="screen" id="strategy-library"><div class="hd"><button class="back" id="strategyBack">‹</button><h2>Matrice avancée</h2></div>
- <p class="hint">72 plans de base (9 espèces × 4 saisons × 2 approches), ajustés selon le milieu et les conditions du jour. Les indications restent des points de départ à confronter à ce que tu observes.</p>
- <div class="grid"><select id="strategySpecies"><option value="">Toutes les espèces</option></select><select id="strategySeason"><option value="">Toutes les saisons</option><option>Printemps</option><option>Été</option><option>Automne</option><option>Hiver</option></select><select id="strategyWater"><option value="">Milieu : non précisé</option><option value="river">Rivière / fleuve</option><option value="lake">Lac / retenue</option><option value="pond">Étang</option><option value="canal">Canal</option><option value="stream">Ruisseau</option></select><select id="strategyTemp"><option value="">Température : inconnue</option><option value="cold">Eau froide · moins de 10 °C</option><option value="mild">Eau tempérée · 10 à 18 °C</option><option value="warm">Eau chaude · plus de 18 °C</option></select><select id="strategyClarity"><option value="">Clarté : non précisée</option><option value="clear">Claire</option><option value="tinted">Teintée</option><option value="muddy">Très trouble / chargée</option><option value="green">Verte / algues</option></select><select id="strategyCurrent"><option value="">Courant : non précisé</option><option value="still">Nul / très faible</option><option value="light">Faible</option><option value="medium">Modéré</option><option value="strong">Fort</option></select><select id="strategyApproach"><option value="">Depuis le bord ou bateau ?</option><option value="shore">Du bord</option><option value="boat">En bateau</option></select><select id="strategyActivity"><option value="">Activité : non observée</option><option value="feeding">Chasses / poissons actifs</option><option value="follows">Suivis sans attaque</option><option value="quiet">Aucune activité visible</option></select></div><div id="strategyCount" class="hint"></div><div id="strategyResults"></div></section>
+ <p class="hint">72 plans de base (9 espèces × 4 saisons × 2 approches), ajustés selon le milieu et les conditions du jour. Renseigne les critères connus pour classer les plans selon une correspondance indicative avec leurs descriptions. Ce score heuristique n'est ni une probabilité de capture ni une validation réglementaire ; les critères inconnus sont ignorés.</p>
+ <div class="grid"><select id="strategySpecies"><option value="">Toutes les espèces</option></select><select id="strategySeason"><option value="">Toutes les saisons</option><option>Printemps</option><option>Été</option><option>Automne</option><option>Hiver</option></select><select id="strategyWater"><option value="">Milieu : non précisé</option><option value="river">Rivière / fleuve</option><option value="lake">Lac / retenue</option><option value="pond">Étang</option><option value="canal">Canal</option><option value="stream">Ruisseau</option></select><select id="strategyTemp"><option value="">Température : inconnue</option><option value="cold">Eau froide · moins de 10 °C</option><option value="mild">Eau tempérée · 10 à 18 °C</option><option value="warm">Eau chaude · plus de 18 °C</option></select><select id="strategyClarity"><option value="">Clarté : non précisée</option><option value="clear">Claire</option><option value="tinted">Teintée</option><option value="muddy">Très trouble / chargée</option><option value="green">Verte / algues</option></select><select id="strategyCurrent"><option value="">Courant : non précisé</option><option value="still">Nul / très faible</option><option value="light">Faible</option><option value="medium">Modéré</option><option value="strong">Fort</option></select><select id="strategyApproach"><option value="">Depuis le bord ou bateau ?</option><option value="shore">Du bord</option><option value="boat">En bateau</option></select><select id="strategyActivity"><option value="">Activité : non observée</option><option value="feeding">Chasses / poissons actifs</option><option value="follows">Suivis sans attaque</option><option value="quiet">Aucune activité visible</option></select><select id="strategyHabitat"><option value="">Poste : non précisé</option><option value="weeds">Herbiers / végétation</option><option value="wood">Bois, piles et obstacles</option><option value="dropoff">Cassure, fosse ou chenal</option><option value="current">Veine de courant / radier</option><option value="flat">Plateau / haut-fond</option><option value="shade">Ombre / berge abritée</option></select><select id="strategyDepth"><option value="">Profondeur : inconnue</option><option value="surface">Surface / 0–1 m</option><option value="shallow">Peu profond · 1–2 m</option><option value="mid">Intermédiaire · 2–5 m</option><option value="deep">Profond · plus de 5 m</option></select><select id="strategyForage"><option value="">Fourrage : non identifié</option><option value="fry">Alevins / petits poissons</option><option value="whitefish">Poissons blancs / proies moyennes</option><option value="crayfish">Écrevisses / invertébrés</option><option value="mixed">Fourrage varié</option></select><select id="strategyLight"><option value="">Lumière : non précisée</option><option value="bright">Forte luminosité</option><option value="soft">Faible lumière / couvert</option><option value="dark">Aube, crépuscule ou nuit</option></select></div><div id="strategyCount" class="hint"></div><div id="strategyResults"></div></section>
  <section class="screen" id="lure-wiki"><div class="hd"><button class="back" id="lureBack">‹</button><h2>Wiki des leurres</h2></div><p class="hint">Comprendre le fonctionnement, les animations et les conditions d’emploi des leurres artificiels.</p><div class="grid" id="lureGrid"></div></section>
  <section class="screen" id="species"><div class="hd"><button class="back" id="speciesBack">‹</button><h2>Espèces à pêcher</h2></div><p class="hint">Les 9 espèces de référence de Piscato. Sélectionne un poisson pour ouvrir sa fiche.</p><div id="speciesGrid" class="grid"></div></section>
+<section class="screen" id="calendar">
+ <div class="hd"><button class="back" id="calendarBack">‹</button><h2>Calendrier saisonnier</h2></div>
+ <p class="hint">Repères biologiques généraux pour orienter tes recherches aux leurres. L'activité dépend aussi du milieu, de la température réelle, du débit et du fourrage.</p>
+ <div class="cbox">
+  <label for="calendarMonth">Mois observé</label>
+  <select id="calendarMonth" style="width:100%;padding:11px;border-radius:10px;background:var(--card);color:var(--tx);border:1px solid var(--line);font-size:15px;margin:6px 0 12px">
+   <option value="1">Janvier</option><option value="2">Février</option><option value="3">Mars</option><option value="4">Avril</option><option value="5">Mai</option><option value="6">Juin</option><option value="7">Juillet</option><option value="8">Août</option><option value="9">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option>
+  </select>
+  <label for="calendarTemp">Température de l'eau (facultatif, si mesurée)</label>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input id="calendarTemp" type="number" min="0" max="35" step="0.5" placeholder="Ex. 14" style="flex:1;min-width:0;padding:11px;border-radius:10px;background:var(--card);color:var(--tx);border:1px solid var(--line)"><span>°C</span><button class="btn ghost" id="calendarTempClear" type="button">Effacer</button></div>
+ </div>
+ <div id="calendarSeasonNote" class="note"></div>
+ <div id="calendarResults" class="grid"></div>
+ <div class="cbox" style="margin-top:12px;border-color:#e3a23b66">
+  <b>⚠️ Réglementation : vérification obligatoire</b>
+  <p style="margin-bottom:6px">Ce calendrier indique uniquement une tendance biologique. Il ne confirme jamais qu'une espèce peut être pêchée à la date et sur le parcours choisis.</p>
+  <p style="margin-bottom:6px">Avant de cibler une espèce, vérifie l'arrêté préfectoral annuel, la catégorie piscicole, les réserves, les éventuelles fermetures spécifiques et les règles locales de remise à l'eau.</p>
+  <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2117" target="_blank" rel="noopener" style="color:var(--vio)">Consulter les règles officielles sur Service-Public ↗</a><br><a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006188897/" target="_blank" rel="noopener" style="color:var(--vio)">Lire le Code de l’environnement ↗</a>
+ </div>
+</section>
 <section class="screen" id="met"><div class="hd"><button class="back" data-home>‹</button><h2>Météo</h2></div>
  <div class="srch"><input id="city" placeholder="Ville du spot…" autocomplete="off"><button class="btn" id="go">OK</button></div>
  <div id="gres"></div><div class="chips" id="mspots"></div><div class="chips" id="mdays"></div><div id="mout"><div class="hint">Cherche une ville ou choisis un de tes spots.</div></div></section>
@@ -217,7 +238,7 @@ textarea:focus{outline:0;border-color:var(--red)}
  <div class="hd"><button class="back" data-home aria-label="Retour à l’accueil">‹</button><h2 style="font-size:27px">Comment ça marche ?</h2></div>
  <div class="help-intro">🎣 <b>Piscato</b> t’aide à préparer une session, choisir une approche et garder une trace de tes prises. Les scores servent à comparer des scénarios : ils ne prédisent pas avec certitude les touches.</div>
  <div class="cbox help-card"><h3>🎯 1. Créer une sortie</h3><p><b>Mode simple :</b> indique la date, puis les conditions proposées (ciel/luminosité, couleur de l’eau, vent et tendance de pression). En automatique, l’application récupère les données météo disponibles pour le lieu et la date choisis. La matrice associe cette combinaison à une stratégie, un leurre, une couleur, une animation et une zone à prospecter. L’option « Verte / algues » déclenche des conseils spécifiques de contraste et de vibration, car une eau verdâtre n’est pas exactement équivalente à une eau chargée en sédiments. Si le vent réel diffère de celui prévu par la matrice, un avertissement invite à adapter le montage et la dérive.</p></div>
- <div class="cbox help-card"><h3>🧠 2. Stratégie avancée</h3><p>Choisis une espèce (sandre, perche ou brochet), le lac ou la rivière, et la pêche du bord ou en embarcation. Tu peux préciser l’habitat, la profondeur, le fourrage, le courant, l’activité observée, la température d’eau si tu la connais, la saison, la visibilité de l’eau, le ciel et le vent.</p><p>Le moteur classe les fiches de stratégie selon leur adéquation avec les réponses. Il affiche un <b>Plan A</b> et une alternative <b>Plan B</b>, avec technique, leurre, taille, poids indicatif, couleur, profondeur, zone, animation et circonstances qui justifieraient de changer d’approche.</p><p><b>Indice de compatibilité :</b> les critères connus sont pondérés : habitat 2 ; profondeur 2 ; activité 1,7 ; approche bord/bateau 1,2 ; milieu lac/rivière 1,5 ; fourrage 1,5 ; courant 1,4 ; température d’eau catégorisée 1,1 ; saison 1 ; visibilité de l’eau 1 ; luminosité 0,5 ; vent 0,4. Un critère inconnu est ignoré. Une correspondance reçoit tout le poids du critère ; une non-correspondance reçoit un quart du poids. Le pourcentage est donc un <b>score de compatibilité avec les règles de la bibliothèque</b>, pas une chance de capture.</p><p>Si tu choisis une autre espèce que sandre, perche ou brochet, l’application utilise les matrices de recommandations existantes et les ajuste avec les conditions disponibles.</p></div>
+ <div class="cbox help-card"><h3>🧠 2. Stratégie avancée</h3><p>Choisis parmi les <b>9 espèces</b> de Piscato et les quatre saisons. Tu peux préciser le milieu (rivière, lac, étang, canal ou ruisseau), la température, la clarté, le courant, le type de poste, la profondeur, le fourrage observé, la luminosité, l’activité et la pêche du bord ou en bateau.</p><p>La bibliothèque propose pour chaque espèce et saison un <b>Plan A</b> et un <b>Plan B</b> volontairement différents. Chaque fiche détaille le leurre, sa taille, le poids indicatif, la couleur, la zone, la profondeur, l’animation, la raison du choix et le déclencheur pour changer d’approche. Les réponses aux conditions ajoutent des conseils ciblés et des alertes lorsqu’un type de leurre paraît incohérent avec la couche d’eau sélectionnée.</p><p><b>À savoir :</b> les 72 plans sont des bases saisonnières enrichies par les conditions renseignées ; ils ne constituent pas encore un classement statistique ni un score de probabilité de capture. Les champs inconnus ne sont pas devinés. Les conseils doivent être confrontés au fourrage, aux poissons réellement observés et aux règles locales de pêche.</p></div>
  <div class="cbox help-card"><h3>🌦️ 3. Score indice météo</h3><p>Cet indice horaire combine cinq composantes calculées à partir des prévisions météo et de calculs astronomiques pour le lieu et le jour :</p><ul><li><b>Luminosité / situation solaire : 30 %</b> — nuit, aube/coucher, ciel couvert ou plein soleil.</li><li><b>Pression : 25 %</b> — niveau de pression et surtout son évolution sur environ 3 heures.</li><li><b>Lune : 20 %</b> — proximité des passages de la lune (lever, coucher, culmination).</li><li><b>Vent : 15 %</b> — force du vent, avec une note meilleure dans la plage modérée prévue par le calcul.</li><li><b>Pluie : 10 %</b> — intensité des précipitations et conditions récentes.</li></ul><p>Des ajustements mineurs peuvent s’ajouter selon la proximité du lever/coucher du soleil, le vent avec ciel couvert ou le plein soleil sans vent. Le score est ramené sur 10 et affiché par créneau horaire. Les mentions « faible » à « excellent » sont des classes indicatives. Cet indice est général : il ne tient pas compte directement de l’espèce ciblée, de l’habitat ou de la pression de pêche, et <b>ne représente pas une probabilité de capture</b>.</p></div>
  <div class="cbox help-card"><h3>☁️ 4. Météo</h3><p>Recherche une ville ou sélectionne un spot enregistré pour consulter les prévisions disponibles : pression et tendance, vent et direction, rafales, pluie, ciel et température. Les graphes aident à repérer l’évolution au cours de la journée. La flèche du vent représente la direction vers laquelle il souffle ; l’orientation météo nommée « vent de sud » désigne son origine au sud.</p></div>
  <div class="cbox help-card"><h3>🗺️ 5. Carte et spots</h3><p>La carte permet de chercher un lieu, de se repérer et d’enregistrer tes spots. Lorsqu’un spot est sélectionné, l’application peut proposer des stations hydrométriques proches pour consulter le débit ou la hauteur d’eau, selon les mesures disponibles. La station peut être choisie dans la liste proposée. La disponibilité et la distance des stations dépendent du réseau de mesure.</p></div>
@@ -355,15 +376,15 @@ const FISHON={steps:[
  {k:"note",t:"Commentaires",type:"area",ph:"Un petit mot sur cette prise…"}],done:()=>fishRes()};
 
 const speciesFacts={
-"Brochet":{size:"Adulte souvent 50–60 cm ; des sujets de 90–100 cm sont déjà de grands poissons. Des individus autour de 130 cm et 15 kg sont documentés.",weight:"Très variable avec la taille ; ne pas déduire le poids de la longueur.",life:"Variable selon le milieu ; donnée à préciser avec une source locale.",temp:"Espèce assez tolérante ; présence observée dans une large plage thermique, mais l’oxygène et la végétation restent déterminants.",depth:"Souvent près des bordures, herbiers et zones peu profondes pour chasser ; peut gagner les cassures et zones plus profondes selon saison et température.",repro:"Fin d’hiver au printemps selon la région, dans les prairies inondées, annexes et zones végétalisées peu profondes. Les œufs adhèrent à la végétation.",senses:"Prédateur d’affût utilisant la vision et la ligne latérale pour détecter les mouvements et vibrations.",presence:"Espèce naturellement présente dans une grande partie de la France ; répartition historique plus nuancée dans certains bassins du Sud-Ouest et méditerranéens.",category:"La présence et le statut de pêche dépendent du parcours ; vérifier le classement et l’arrêté local.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/brochet/"},
-"Sandre":{size:"Adulte fréquemment autour de 40–70 cm ; dépasse très rarement 1 m.",weight:"La fiche OPSN rapporte un maximum de l’ordre de 15–20 kg ; ce sont des poissons exceptionnels.",life:"Variable selon le milieu et la population ; valeur indicative non affichée faute de référence homogène.",temp:"Espèce adaptable ; activité influencée par température, oxygène, lumière et disponibilité du fourrage.",depth:"Souvent près du fond, des cassures et chenaux ; peut monter dans la colonne d’eau pour chasser, surtout en faible luminosité.",repro:"Au printemps et parfois jusqu’en été selon le milieu ; le mâle prépare et garde un nid sur un support solide, généralement en eau peu profonde.",senses:"Vision adaptée aux faibles luminosités grâce à une couche réfléchissante rétinienne ; ligne latérale utile pour percevoir les mouvements.",presence:"Espèce introduite en France, désormais présente dans de nombreux bassins, lacs, canaux et grandes rivières.",category:"Souvent rencontré en eaux de 2e catégorie, mais la règle dépend du classement du parcours.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/sandre/"},
-"Perche":{size:"Taille habituelle souvent 15–20 cm ; les grands sujets peuvent atteindre environ 50 cm.",weight:"Les plus grandes perches peuvent dépasser 1,5 kg ; le poids courant dépend fortement de l’âge et du milieu.",life:"Variable selon la population ; les jeunes et les adultes n’occupent pas toujours les mêmes habitats.",temp:"Large tolérance écologique ; activité et déplacements dépendent de la température et de l’oxygène.",depth:"Les jeunes vivent en bancs près des bordures ; les adultes peuvent occuper les hauts-fonds et descendre beaucoup plus profond, jusqu’à plusieurs dizaines de mètres en lac.",repro:"La reproduction a lieu généralement en automne selon les populations ; la femelle dépose de longs rubans gélatineux d’œufs sur la végétation ou des branches.",senses:"Vision développée, efficace pour repérer les proies et les mouvements, notamment en eau claire.",presence:"Espèce autochtone largement présente dans le nord et le centre de la France, avec extension selon les bassins.",category:"Présence possible dans les deux catégories selon le réseau hydrographique ; vérifier le parcours.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/perche/"},
-"Black-bass":{size:"La taille dépend du climat et du plan d’eau ; les poissons de 30–45 cm sont déjà de beaux sujets dans de nombreux parcours français.",weight:"Le poids varie fortement avec la taille et la saison ; aucun record national n’est avancé ici.",life:"Espérance de vie pouvant atteindre environ 15 ans.",temp:"Espèce thermophile, appréciant les eaux relativement chaudes ; l’activité baisse lorsque l’eau refroidit fortement.",depth:"Souvent dans les faibles profondeurs près des herbiers, bois noyés et abris ; se décale vers les zones plus profondes selon saison et température.",repro:"Fin du printemps et début d’été selon température ; le mâle creuse un nid peu profond puis garde les œufs et les alevins.",senses:"Prédateur visuel d’embuscade ; la ligne latérale complète la détection des proies et des vibrations.",presence:"Originaire d’Amérique du Nord, introduit en France à la fin du XIXe siècle et présent dans de nombreux plans d’eau, surtout dans le Sud.",category:"Principalement associé aux eaux de 2e catégorie ; vérifier le classement et les règles locales.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/achigan-a-grande-bouche/"},
-"Silure":{size:"Les adultes mesurent fréquemment autour de 1,5 m ; des individus jusqu’à 2,5 m sont rapportés.",weight:"Environ 40 kg pour un grand adulte courant dans les sources consultées ; des maxima de 80 à 106 kg sont rapportés, exceptionnels.",life:"Longévité variable ; ne pas afficher de chiffre sans source spécialisée cohérente.",temp:"Espèce thermophile et adaptable, présente dans des eaux courantes ou stagnantes.",depth:"Souvent au repos dans les fosses et secteurs profonds ; chasse aussi près des bordures et dans les faibles profondeurs, notamment la nuit.",repro:"Printemps ou début d’été lorsque l’eau atteint environ 20 °C ; le mâle prépare et garde un nid près des berges.",senses:"Trois paires de barbillons, odorat et perception des vibrations très utiles pour localiser les proies en eau trouble ou de nuit.",presence:"Originaire d’Europe centrale et orientale, introduit en France et aujourd’hui largement implanté dans les grands bassins.",category:"Le statut réglementaire particulier peut varier selon bassin ; consulter les textes en vigueur et les arrêtés locaux.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/silure-glane/"},
-"Truite fario":{size:"Souvent 20–50 cm en rivière ; la fiche OPSN rapporte jusqu’à 80 cm et 7,5 kg pour la forme de rivière, davantage pour les formes lacustres.",weight:"Souvent quelques centaines de grammes en rivière ; les grandes tailles restent rares et dépendent fortement du milieu.",life:"Environ 4–6 ans dans certaines rivières ; jusqu’à 10 ans ou davantage dans certains lacs et milieux favorables.",temp:"Poisson d’eau fraîche et oxygénée ; plage optimale souvent donnée autour de 7–19 °C, sans seuil absolu.",depth:"Tient dans les veines de courant, radiers, fosses, sous-berges et abris ; profondeur choisie selon taille, courant, lumière et température.",repro:"Automne et hiver, sur des frayères de graviers propres et bien oxygénées ; période exacte variable selon cours d’eau.",senses:"Vision et ligne latérale importantes pour intercepter les proies ; odorat développé, notamment dans les comportements de déplacement.",presence:"Espèce autochtone présente dans de nombreux cours d’eau frais et certains lacs de France.",category:"Typique des cours d’eau de 1re catégorie, mais le classement réel est celui du parcours et peut varier.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/la-truite-fario/"},
-"Truite arc-en-ciel":{size:"Souvent 20–50 cm pour les truites de rivière ; les tailles marines exceptionnelles ne représentent pas les poissons rencontrés dans la plupart des parcours français.",weight:"Très variable selon souche, croissance et gestion du plan d’eau ; la fiche OPSN rapporte des maxima marins exceptionnels jusqu’à 19 kg.",life:"Donnée très variable selon les souches et les conditions d’élevage ou de milieu ; non chiffrée ici.",temp:"Tolère généralement des eaux un peu moins fraîches que la fario, tout en ayant besoin d’une eau suffisamment oxygénée.",depth:"En rivière, se tient dans les courants et zones oxygénées ; en plan d’eau, peut évoluer de la surface au fond selon température et nourriture.",repro:"La reproduction autonome est exceptionnelle en France mais existe dans certains milieux ; la majorité des populations de pêche dépend d’introductions.",senses:"Comme les autres salmonidés, combine vision, ligne latérale et chimioréception pour s’orienter et détecter les proies.",presence:"Originaire d’Amérique du Nord ; largement introduite et souvent issue de déversements dans les parcours et plans d’eau.",category:"Le classement dépend du parcours ; la présence de truites arc-en-ciel ne détermine pas à elle seule la catégorie piscicole.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/truite-arc-en-ciel/"},
-"Chevesne":{size:"Adulte souvent 30–50 cm ; maximum rapporté autour de 65 cm.",weight:"Environ 1 kg pour un adulte courant dans les sources consultées ; maximum rapporté autour de 4 kg.",life:"Les mâles peuvent vivre jusqu’à environ 9 ans et les femelles 13 ans ou plus.",temp:"Très tolérant, y compris à des eaux relativement chaudes ; le niveau d’oxygène et les conditions du cours d’eau restent importants.",depth:"Juvéniles près de la surface en zones calmes ; adultes dans des secteurs plus profonds, courants et proches des berges ou obstacles.",repro:"Au printemps, généralement de mi-avril à mi-juin lorsque l’eau dépasse environ 15 °C ; ponte sur substrat graveleux.",senses:"Poisson méfiant, très attentif aux mouvements et aux perturbations de surface ; vision et ligne latérale participent à la détection.",presence:"Espèce autochtone très répandue dans les rivières françaises, avec des absences locales selon les bassins.",category:"Peut être rencontré dans des cours d’eau classés en 1re ou 2e catégorie ; vérifier le classement local.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/chevesne/"},
-"Aspe":{size:"Adulte souvent 40–75 cm ; de très grands individus peuvent atteindre environ 120 cm.",weight:"Des maxima autour de 12 kg sont rapportés ; poids habituel très variable et non fixé ici.",life:"Donnée de longévité à confirmer selon population ; non chiffrée ici.",temp:"Espèce de grands cours d’eau et plans d’eau ; son activité de chasse varie avec saison, température et présence de poissons-fourrage.",depth:"En saison chaude, chasse souvent près de la surface et en pleine eau ; gagne des couches plus profondes en hiver.",repro:"Généralement d’avril à juin ; ponte sur graviers et supports immergés, avec déplacements parfois importants vers les frayères.",senses:"Prédateur rapide qui repère les bancs de poissons ; vision et ligne latérale participent à la chasse en pleine eau.",presence:"Espèce originaire d’Europe centrale et orientale, introduite en France et en expansion depuis les bassins de l’est vers d’autres grands bassins par les canaux.",category:"Présence dans les grands cours d’eau et plans d’eau ; classement et règles de pêche à vérifier sur le parcours.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/aspe/"}
+"Brochet":{size:"Taille moyenne autour de 50–60 cm ; les très grands sujets peuvent atteindre environ 150 cm.",weight:"Très variable avec la taille ; des maxima de l’ordre de 35 kg sont documentés, sans représenter un poids habituel.",life:"Jusqu’à environ 30 ans dans les données de référence ; la longévité dépend du milieu et de la population.",temp:"Espèce assez tolérante ; présence observée dans une large plage thermique, mais l’oxygène et la végétation restent déterminants.",depth:"Souvent près des bordures, herbiers et zones peu profondes pour chasser ; peut gagner les cassures et zones plus profondes selon saison et température.",repro:"Fin d’hiver au printemps selon la région, dans les prairies inondées, annexes et zones végétalisées peu profondes. Les œufs adhèrent à la végétation.",senses:"Prédateur d’affût utilisant la vision et la ligne latérale pour détecter les mouvements et vibrations.",presence:"Espèce naturellement présente dans une grande partie de la France ; répartition historique plus nuancée dans certains bassins du Sud-Ouest et méditerranéens.",category:"La présence et le statut de pêche dépendent du parcours ; vérifier le classement et l’arrêté local.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/brochet/"},
+"Sandre":{size:"Peut atteindre environ 100 cm ; des maxima jusqu’à 130 cm sont rapportés et restent exceptionnels.",weight:"Jusqu’à environ 20 kg dans les données de référence ; la majorité des poissons rencontrés est nettement plus légère.",life:"Environ 15 ans, avec un maximum rapporté proche de 20 ans.",temp:"Espèce adaptable ; activité influencée par température, oxygène, lumière et disponibilité du fourrage.",depth:"Souvent près du fond, des cassures et chenaux ; peut monter dans la colonne d’eau pour chasser, surtout en faible luminosité.",repro:"Au printemps et parfois jusqu’en été selon le milieu ; le mâle prépare et garde un nid sur un support solide, généralement en eau peu profonde.",senses:"Vision adaptée aux faibles luminosités grâce à une couche réfléchissante rétinienne ; ligne latérale utile pour percevoir les mouvements.",presence:"Espèce introduite en France, désormais présente dans de nombreux bassins, lacs, canaux et grandes rivières.",category:"Souvent rencontré en eaux de 2e catégorie, mais la règle dépend du classement du parcours.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/sandre/"},
+"Perche":{size:"Taille moyenne souvent 15–20 cm ; les grands sujets peuvent atteindre environ 60 cm.",weight:"Le poids varie fortement avec la taille ; un maximum de 4,5 kg est documenté, sans représenter un poids habituel.",life:"Environ 6 ans en moyenne dans certaines références ; des individus jusqu’à 22 ans sont rapportés.",temp:"Large tolérance écologique ; activité et déplacements dépendent de la température et de l’oxygène.",depth:"Les jeunes vivent en bancs près des bordures ; les adultes peuvent occuper les hauts-fonds et descendre beaucoup plus profond, jusqu’à plusieurs dizaines de mètres en lac.",repro:"La ponte est généralement printanière, souvent entre mars et juin selon la latitude, le plan d’eau et la température (environ 7 à 13 °C selon les populations). La femelle dépose un long ruban gélatineux d’œufs sur les plantes, racines ou branches immergées. Une fiche de l’OPSN consultée indique l’automne, mais cette indication diverge de nombreuses références halieutiques et scientifiques ; la formulation retenue ici privilégie le consensus printanier et signale la variabilité locale.",senses:"Vision développée, efficace pour repérer les proies et les mouvements, notamment en eau claire.",presence:"Espèce autochtone largement présente dans le nord et le centre de la France, avec extension selon les bassins.",category:"Présence possible dans les deux catégories selon le réseau hydrographique ; vérifier le parcours.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/perche/"},
+"Black-bass":{size:"Souvent autour de 30–40 cm ; en France, dépasser 60 cm correspond déjà à un très grand sujet.",weight:"Environ 1 kg dans les observations de référence ; des poissons jusqu’à 4 kg sont rapportés en France, sans être courants.",life:"Environ 15 ans selon les données de référence.",temp:"Espèce thermophile, appréciant les eaux relativement chaudes ; l’activité baisse lorsque l’eau refroidit fortement.",depth:"Souvent dans les faibles profondeurs près des herbiers, bois noyés et abris ; se décale vers les zones plus profondes selon saison et température.",repro:"Fin du printemps et début d’été selon température ; le mâle creuse un nid peu profond puis garde les œufs et les alevins.",senses:"Prédateur visuel d’embuscade ; la ligne latérale complète la détection des proies et des vibrations.",presence:"Originaire d’Amérique du Nord, introduit en France à la fin du XIXe siècle et présent dans de nombreux plans d’eau, surtout dans le Sud.",category:"Principalement associé aux eaux de 2e catégorie ; vérifier le classement et les règles locales.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/achigan-a-grande-bouche/"},
+"Silure":{size:"La fiche DORIS indique une taille habituelle proche de 1 m ; les grands individus dépassent 2 m. Des maxima bien supérieurs sont rapportés mais restent exceptionnels.",weight:"Environ 10 kg pour la taille habituelle décrite par DORIS ; les poids des grands sujets augmentent fortement avec la longueur et ne doivent pas être généralisés.",life:"Environ 15 à 20 ans ; des individus jusqu’à 40 ans sont rapportés.",temp:"Espèce thermophile et adaptable, présente dans des eaux courantes ou stagnantes.",depth:"Souvent au repos dans les fosses et secteurs profonds ; chasse aussi près des bordures et dans les faibles profondeurs, notamment la nuit.",repro:"Printemps ou début d’été lorsque l’eau atteint environ 20 °C ; le mâle prépare et garde un nid près des berges.",senses:"Trois paires de barbillons, odorat et perception des vibrations très utiles pour localiser les proies en eau trouble ou de nuit.",presence:"Originaire d’Europe centrale et orientale, introduit en France et aujourd’hui largement implanté dans les grands bassins.",category:"Le statut réglementaire particulier peut varier selon bassin ; consulter les textes en vigueur et les arrêtés locaux.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/silure-glane/"},
+"Truite fario":{size:"Taille moyenne souvent 20–35 cm ; des sujets jusqu’à 1 m sont rapportés dans des milieux exceptionnels.",weight:"Poids moyen souvent autour de 150–400 g ; des maxima supérieurs à 7 kg sont documentés.",life:"Environ 6 à 13 ans selon les données de référence, avec de fortes variations selon le milieu.",temp:"Poisson d’eau fraîche et oxygénée ; plage optimale souvent donnée autour de 7–19 °C, sans seuil absolu.",depth:"Tient dans les veines de courant, radiers, fosses, sous-berges et abris ; profondeur choisie selon taille, courant, lumière et température.",repro:"Automne et hiver, sur des frayères de graviers propres et bien oxygénées ; période exacte variable selon cours d’eau.",senses:"Vision et ligne latérale importantes pour intercepter les proies ; odorat développé, notamment dans les comportements de déplacement.",presence:"Espèce autochtone présente dans de nombreux cours d’eau frais et certains lacs de France.",category:"Typique des cours d’eau de 1re catégorie, mais le classement réel est celui du parcours et peut varier.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/la-truite-fario/"},
+"Truite arc-en-ciel":{size:"Souvent 20–35 cm selon la fiche DORIS ; la taille peut atteindre 70 cm à 1 m selon la souche et le mode de vie. Les grandes formes migratrices ne représentent pas la majorité des poissons rencontrés sur les parcours français.",weight:"Très variable selon souche, croissance et gestion du plan d’eau ; la fiche OPSN rapporte des maxima marins exceptionnels jusqu’à 19 kg.",life:"Donnée très variable selon les souches et les conditions d’élevage ou de milieu ; non chiffrée ici.",temp:"En rivière et lac de montagne, elle fréquente les eaux fraîches et oxygénées. DORIS indique une tolérance observée de 0 à 26 °C et un optimum de 10 à 16 °C pour les milieux étudiés ; ce ne sont pas des seuils universels.",depth:"En rivière, se tient dans les courants et zones oxygénées ; en plan d’eau, peut évoluer de la surface au fond selon température et nourriture.",repro:"La reproduction autonome est exceptionnelle en France mais existe dans certains milieux ; la majorité des populations de pêche dépend d’introductions.",senses:"Comme les autres salmonidés, combine vision, ligne latérale et chimioréception pour s’orienter et détecter les proies.",presence:"Originaire d’Amérique du Nord ; largement introduite et souvent issue de déversements dans les parcours et plans d’eau.",category:"Le classement dépend du parcours ; la présence de truites arc-en-ciel ne détermine pas à elle seule la catégorie piscicole.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/truite-arc-en-ciel/"},
+"Chevesne":{size:"Taille généralement de 10 à 30 cm dans la fiche DORIS ; peut atteindre environ 60 cm.",weight:"Poids très variable ; un maximum de 4 kg est rapporté, sans être représentatif des prises habituelles.",life:"Peut vivre près de 20 ans selon la fiche DORIS.",temp:"Très tolérant, y compris à des eaux relativement chaudes ; le niveau d’oxygène et les conditions du cours d’eau restent importants.",depth:"Juvéniles près de la surface en zones calmes ; adultes dans des secteurs plus profonds, courants et proches des berges ou obstacles.",repro:"Frai d’avril à juin lorsque l’eau atteint ou dépasse environ 15 °C ; les œufs adhèrent aux pierres, morceaux de bois ou plantes en eau peu profonde.",senses:"Poisson méfiant, très attentif aux mouvements et aux perturbations de surface ; vision et ligne latérale participent à la détection.",presence:"Espèce autochtone très répandue dans les rivières françaises, avec des absences locales selon les bassins.",category:"Peut être rencontré dans des cours d’eau classés en 1re ou 2e catégorie ; vérifier le classement local.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/chevesne/"},
+"Aspe":{size:"Taille habituelle autour de 40–75 cm ; un maximum observé de 120 cm est rapporté.",weight:"Poids courant autour de 2–4 kg ; maximum observé proche de 12 kg.",life:"Environ 15 ans selon les données de référence.",temp:"Espèce de grands cours d’eau et plans d’eau ; son activité de chasse varie avec saison, température et présence de poissons-fourrage.",depth:"En saison chaude, chasse souvent près de la surface et en pleine eau ; gagne des couches plus profondes en hiver.",repro:"Généralement d’avril à juin ; ponte sur graviers et supports immergés, avec déplacements parfois importants vers les frayères.",senses:"Prédateur rapide qui repère les bancs de poissons ; vision et ligne latérale participent à la chasse en pleine eau.",presence:"Originaire d’Europe centrale et orientale, l’aspe a été introduit en France dans le bassin du Rhin puis s’est établi dans plusieurs grands bassins, notamment la Loire et la Seine. Il est observé sur différents secteurs de la Loire et de l’Allier, mais sa fréquence varie fortement selon les tronçons ; vérifier les données piscicoles locales pour confirmer sa présence près du poste choisi.",category:"Présence dans les grands cours d’eau et plans d’eau ; classement et règles de pêche à vérifier sur le parcours.",source:"https://www.observatoire-poissons-seine-normandie.fr/poissons/aspe/"}
 };
 
 const $=id=>document.getElementById(id);let st=0,S={},F=SORTIE;
@@ -683,29 +704,41 @@ $('back').onclick=()=>{if(st>0){st--;render()}else show('home')};$('next').oncli
  if(s.type==='sortiedate'&&!S.date)return toast('Choisis la date de ta sortie');
  if(st<VS().length-1){st++;render()}else F.done()};
 function simpleSpeciesAdvice(sk, eau, pression, vent, dateText){
- // Heuristique explicite et volontairement indicative : ce n’est pas un modèle de probabilité de capture.
- const scores={Sandre:0,Perche:0,Brochet:0}, reasons={Sandre:[],Perche:[],Brochet:[]};
- const add=(sp,n,why)=>{scores[sp]+=n;if(why&&!reasons[sp].includes(why))reasons[sp].push(why)};
+ // Classement indicatif des neuf espèces. Les facteurs météo seuls ne permettent
+ // ni de prédire une capture ni de remplacer l'observation du milieu.
+ const names=['Brochet','Sandre','Perche','Black-bass','Silure','Truite fario','Truite arc-en-ciel','Chevesne','Aspe'];
+ const scores=Object.fromEntries(names.map(n=>[n,0]));
+ const reasons=Object.fromEntries(names.map(n=>[n,[]]));
+ const add=(sp,n,why)=>{scores[sp]+=n;if(why&&n>0&&!reasons[sp].includes(why))reasons[sp].push(why)};
  const month=dateText?Number(dateText.slice(5,7)):new Date().getMonth()+1;
  const season=month===12||month<=2?'hiver':month<=5?'printemps':month<=8?'été':'automne';
- if(['Couvert','Orageux / Sombre'].includes(sk)){add('Sandre',1.2,'luminosité réduite');add('Brochet',.7,'ciel couvert ou sombre');add('Perche',.2,'conditions peu lumineuses')}
- else {add('Perche',.8,'forte luminosité');add('Brochet',.3,'conditions ensoleillées')}
- if(eau==='Teintée / Thé'){add('Sandre',1.1,'eau teintée');add('Brochet',.8,'visibilité réduite');add('Perche',.2,'eau teintée')}
- if(eau==='Très trouble'){add('Sandre',1.2,'eau très trouble');add('Brochet',.9,'eau très trouble');add('Perche',-.2,'visibilité très réduite')}
- if(eau==='Claire'){add('Perche',.7,'eau claire');add('Brochet',.3,'eau claire');add('Sandre',.1,'eau claire')}
- if(eau==='Verte / algues'){add('Sandre',.8,'eau verte / algues et visibilité réduite');add('Brochet',.55,'eau verte / algues et postes couverts');add('Perche',.15,'eau verte / algues');}
- if(['Chute brutale','Baisse modérée'].includes(pression)){add('Sandre',.9,'pression en baisse');add('Brochet',.4,'pression en baisse')}
- if(pression==='Stable'||pression==='Hausse'){add('Perche',.35,'pression stable ou en hausse');add('Brochet',.25,'pression stable ou en hausse')}
- if(vent==='Modéré'){add('Brochet',.45,'vent modéré');add('Sandre',.3,'vent modéré');add('Perche',.25,'vent modéré')}
- if(vent==='Fort'){add('Brochet',.55,'vent fort');add('Sandre',.35,'vent fort');add('Perche',-.1,'vent fort')}
- if(vent==='Faible'){add('Perche',.35,'vent faible');add('Sandre',.15,'vent faible')}
- if(['printemps','automne'].includes(season)){add('Brochet',.55,`période ${season}`);add('Sandre',.35,`période ${season}`);add('Perche',.25,`période ${season}`)}
- if(season==='été'){add('Perche',.45,'période estivale');add('Sandre',.25,'période estivale')}
- if(season==='hiver'){add('Sandre',.5,'période hivernale');add('Brochet',.2,'période hivernale')}
+ const seasonal={
+  'Brochet':{printemps:1,été:.35,automne:1,hiver:.25},
+  'Sandre':{printemps:.55,été:.45,automne:.8,hiver:1},
+  'Perche':{printemps:.8,été:.8,automne:.65,hiver:.25},
+  'Black-bass':{printemps:.65,été:1,automne:.65,hiver:.1},
+  'Silure':{printemps:.35,été:1,automne:.7,hiver:.1},
+  'Truite fario':{printemps:1,été:.25,automne:.8,hiver:.4},
+  'Truite arc-en-ciel':{printemps:.8,été:.35,automne:.65,hiver:.55},
+  'Chevesne':{printemps:.7,été:.9,automne:.65,hiver:.25},
+  'Aspe':{printemps:.65,été:1,automne:.75,hiver:.15}
+ };
+ for(const sp of names){const v=seasonal[sp][season];add(sp,v,v>=.8?'période généralement favorable':v<=.2?'activité souvent plus limitée à cette saison':'activité possible selon le milieu')}
+ if(['Couvert','Orageux / Sombre'].includes(sk)){
+  add('Sandre',.45,'luminosité réduite');add('Brochet',.3,'ciel couvert');add('Silure',.2,'faible luminosité');add('Black-bass',.15,'lumière atténuée');
+ }else{add('Perche',.2,'forte luminosité');add('Chevesne',.15,'bonne visibilité')}
+ if(eau==='Teintée / Thé'){add('Sandre',.55,'eau teintée');add('Brochet',.4,'visibilité réduite');add('Silure',.2,'eau teintée')}
+ else if(eau==='Très trouble'){add('Sandre',.55,'eau très trouble');add('Brochet',.35,'eau très trouble');add('Silure',.35,'eau très trouble');add('Perche',-.1,'visibilité très réduite');add('Truite fario',-.15,'eau très chargée')}
+ else if(eau==='Claire'){add('Perche',.25,'eau claire');add('Truite fario',.2,'eau claire');add('Chevesne',.2,'eau claire');add('Aspe',.15,'bonne visibilité')}
+ else if(eau==='Verte / algues'){add('Sandre',.4,'visibilité réduite');add('Brochet',.3,'postes couverts');add('Silure',.2,'eau teintée')}
+ if(['Chute brutale','Baisse modérée'].includes(pression)){add('Sandre',.35,'pression en baisse');add('Brochet',.2,'pression en baisse')}
+ else if(pression==='Stable'||pression==='Hausse'){add('Perche',.1,'pression stable ou en hausse');add('Black-bass',.1,'pression stable ou en hausse')}
+ if(vent==='Modéré'){add('Brochet',.2,'vent modéré');add('Sandre',.15,'surface légèrement ridée');add('Aspe',.15,'vent modéré')}
+ else if(vent==='Fort'){add('Brochet',.2,'vent soutenu');add('Silure',.1,'conditions remuées');add('Perche',-.1,'vent fort pouvant compliquer la présentation')}
+ else if(vent==='Faible'){add('Perche',.1,'vent faible');add('Chevesne',.1,'surface calme')}
  const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
  const best=ranked[0][0],second=ranked[1][0];
- const why=reasons[best].slice(0,3);
- return {best,second,why,season};
+ return {best,second,why:reasons[best].slice(0,3),season,ranked};
 }
 function result(){
  const sk=S.ciel==='Auto'?S.cielA:S.ciel;
@@ -714,7 +747,7 @@ function result(){
   ? {...base,s:'Contraste + vibration',c:'Noir / bleu ou blanc contrasté',l:'Chatterbait / spinnerbait',a:'Lente à moyenne',z:'Bordures, herbiers et zones d’ombre'}
   : base;
  const advice=simpleSpeciesAdvice(sk,S.eau,S.pression,S.vent,S.date);
- const adviceHtml=`<div class="cbox" style="margin-top:14px;border-color:rgba(122,92,255,.5);background:linear-gradient(135deg,rgba(122,92,255,.13),rgba(255,255,255,.04))"><small style="color:var(--mut);font:600 13px Rajdhani;letter-spacing:.16em;text-transform:uppercase">🎯 Espèce à privilégier · indication</small><div style="font:700 30px Rajdhani;margin:4px 0 2px;color:var(--tx)">${e(advice.best)}</div><div style="font-size:13px;color:var(--mut);line-height:1.45">Choix indicatif selon les conditions saisies : ${e(advice.why.join(', ')||'combinaison générale des conditions')}. La saison utilisée est ${e(advice.season)}.</div><div style="margin-top:9px;font-size:13px;line-height:1.45">Alternative à essayer : <b>${e(advice.second)}</b>.</div><div style="margin-top:8px;font-size:12px;line-height:1.45;color:var(--mut)">Cette indication repose sur des règles simples (ciel, clarté de l’eau, tendance de pression, vent et saison). Elle ne prédit pas l’activité réelle des poissons et ne représente pas une probabilité de capture.</div></div>`;
+ const adviceHtml=`<div class="cbox" style="margin-top:14px;border-color:rgba(122,92,255,.5);background:linear-gradient(135deg,rgba(122,92,255,.13),rgba(255,255,255,.04))"><small style="color:var(--mut);font:600 13px Rajdhani;letter-spacing:.16em;text-transform:uppercase">🎯 Espèce à privilégier · indication</small><div style="font:700 30px Rajdhani;margin:4px 0 2px;color:var(--tx)">${e(advice.best)}</div><div style="font-size:13px;color:var(--mut);line-height:1.45">Choix indicatif selon les conditions saisies : ${e(advice.why.join(', ')||'combinaison générale des conditions')}. La saison utilisée est ${e(advice.season)}.</div><div style="margin-top:9px;font-size:13px;line-height:1.45">Alternative à essayer : <b>${e(advice.second)}</b>.</div><div style="margin-top:8px;font-size:12px;line-height:1.45;color:var(--mut)">Cette indication repose sur des règles simples (ciel, clarté de l’eau, tendance de pression, vent et saison). Elle ne prédit pas l’activité réelle des poissons et ne représente pas une probabilité de capture.</div><div style="margin-top:8px;font-size:12px;line-height:1.45;color:var(--mut)">⚠️ Ce conseil est biologique, pas réglementaire : avant de cibler cette espèce, vérifie son ouverture, les éventuelles fermetures et les restrictions du parcours dans l’arrêté préfectoral applicable.</div></div>`;
  const wl=lab('vent',S.vent);
  const note=r.v!==S.vent?`<div class="note">ℹ️ La matrice a été établie pour un vent « ${lab('vent',r.v).toLowerCase()} » avec ces conditions. Avec un vent ${wl.toLowerCase()}, adapte le poids du leurre et ta dérive.</div>`:'';
  const algaeNote=S.eau==='Verte / algues'?`<div class="note">🟢 <b>Adaptation eau verte / algues :</b> la visibilité peut être réduite. Commence par un leurre qui contraste avec le fond (silhouette sombre, blanc ou chartreuse à tester) et une présentation qui émet des vibrations. Le noir a été associé à de meilleurs résultats sur le sandre américain (walleye) dans une étude menée en conditions algales, mais ce résultat ne garantit pas la même réponse partout : teste deux contrastes et ajuste selon la visibilité réelle. Prospecte d’abord les bordures, herbiers et abris. Si tu observes une écume épaisse, une odeur anormale ou des poissons morts, évite le contact avec l’eau et respecte les alertes locales.</div>`:'';
@@ -1150,6 +1183,48 @@ const speciesData=[
 {n:"Aspe",s:"Leuciscus aspius",img:"aspe.jpg",emoji:"🐟",desc:"Cyprinidé piscivore très rapide, chasseur de pleine eau et de surface.",hab:"Grands cours d’eau, fleuves et certains lacs ; courants soutenus, radiers, zones de chasse et remous.",diet:"Principalement poissons, souvent capturés lors de chasses rapides en surface ou pleine eau.",fish:"Minnows, stickbaits, leurres de surface, petits poissons nageurs et leurres métalliques.",method:"Repérer les chasses ; lancer au-delà de la zone active puis ramener rapidement, avec variations de vitesse."}
 ];
 const $=id=>document.getElementById(id);
+const speciesReferences={
+'Brochet':[
+ {label:'DORIS / FFESSM — Brochet',url:'https://doris.ffessm.fr/Especes/Esox-lucius-Brochet-366'},
+ {label:'Office français de la biodiversité — fiche Brochet',url:'https://professionnels.ofb.fr/sites/default/files/pdf-especes/Brochet-E.lucius_2015.pdf'},
+ {label:'Fédération de pêche de Vendée — Brochet',url:'https://federation-peche-vendee.fr/especes-et-repartitions/le-brochet/'}
+],
+'Sandre':[
+ {label:'DORIS / FFESSM — Sandre',url:'https://doris.ffessm.fr/Especes/Sander-lucioperca-Sandre-290/'},
+ {label:'Fédération de pêche de Vendée — Sandre',url:'https://federation-peche-vendee.fr/especes-et-repartitions/sandre-sander-lucioperca/'}
+],
+'Perche':[
+ {label:'DORIS / FFESSM — Perche commune',url:'https://doris.ffessm.fr/Especes/Perca-fluviatilis-Perche-330'},
+ {label:'Fédération de pêche de l’Allier — Perche',url:'https://www.federation-peche-allier.fr/project/perche/'}
+],
+'Black-bass':[
+ {label:'DORIS / FFESSM — Black-bass à grande bouche',url:'https://doris.ffessm.fr/Especes/Micropterus-salmoides-Achigan-a-grande-bouche-2778'},
+ {label:'Fédération de pêche de Vendée — Black-bass',url:'https://federation-peche-vendee.fr/especes-et-repartitions/black-bass-micropterus-salmoides/'},
+ {label:'Fishipedia — Black-bass à grande bouche',url:'https://www.fishipedia.fr/fr/poissons/micropterus-salmoides'}
+],
+'Silure':[
+ {label:'DORIS / FFESSM — Silure glane',url:'https://doris.ffessm.fr/Especes/Silurus-glanis-Silure-glane-364'},
+ {label:'Atlas piscicole de la Drôme — Silure glane',url:'https://www.documentation.eauetbiodiversite.fr/fr/notice/file/106055'}
+],
+'Truite fario':[
+ {label:'Parcs nationaux de France — Truite fario',url:'https://parcsnationaux.fr/explorer-comprendre/faune/les-poissons/truite-fario'},
+ {label:'Observatoire des poissons Seine-Normandie — Truite fario',url:'https://www.observatoire-poissons-seine-normandie.fr/poissons/la-truite-fario/'}
+],
+'Truite arc-en-ciel':[
+ {label:'DORIS / FFESSM — Truite arc-en-ciel',url:'https://doris.ffessm.fr/Especes/Oncorhynchus-mykiss-Truite-arc-en-ciel-2308'},
+ {label:'Observatoire des poissons Seine-Normandie — Truite arc-en-ciel',url:'https://www.observatoire-poissons-seine-normandie.fr/poissons/truite-arc-en-ciel/'}
+],
+'Chevesne':[
+ {label:'DORIS / FFESSM — Chevesne',url:'https://doris.ffessm.fr/Especes/Squalius-cephalus-Chevaine-615'},
+ {label:'Observatoire des poissons Seine-Normandie — Chevesne',url:'https://www.observatoire-poissons-seine-normandie.fr/poissons/chevesne/'}
+],
+'Aspe':[
+ {label:'DORIS / FFESSM — Aspe',url:'https://doris.ffessm.fr/Especes/Leuciscus-aspius-Aspe-2994'},
+ {label:'Biodiv’AuRA — observations régionales',url:'https://atlas.biodiversite-auvergne-rhone-alpes.fr/espece/200255'},
+ {label:'Biodiv’Pays de la Loire — observations',url:'https://gnatlas.cenpaysdelaloire.fr/espece/200255'},
+ {label:'Fédération de pêche du Loir-et-Cher — présence sur l’axe Loire',url:'https://www.peche41.fr/630-particularites.htm'}
+]
+};
 function openSpecies(name){
  const d=speciesData.find(x=>x.n===name),f=speciesFacts[name];if(!d||!f)return;
  $('speciesGrid').innerHTML=`<article class="cell" style="grid-column:1/-1">
@@ -1162,11 +1237,13 @@ function openSpecies(name){
  <h3>Alimentation</h3><p>${d.diet}</p>
  <h3>Reproduction</h3><p>${f.repro}</p>
  <h3>Comportement et sens</h3><p>${f.senses}</p>
- <h3>Pêche aux leurres artificiels</h3><p>${d.fish}</p><p>${d.method}</p>
+ <h3>Pêche aux leurres artificiels</h3><p>${d.fish}</p><p>${d.method}</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn ghost" id="speciesStrategyWiki">Voir les stratégies pour cette espèce</button><button class="btn ghost" id="speciesLureWiki">Ouvrir le Wiki des leurres</button></div>
  <h3>Catégorie piscicole et réglementation</h3><p>${f.category}</p><div class="hint">La biologie ne détermine jamais à elle seule l’ouverture de la pêche. Les dates, tailles minimales, réserves et restrictions dépendent du département, de la catégorie piscicole et du parcours. Vérifie l’arrêté préfectoral annuel avant ta sortie.</div>
- <p style="margin-top:14px"><a href="${f.source}" target="_blank" rel="noopener" style="color:var(--acc)">Consulter la fiche de référence ↗</a></p>
+ <h3>Sources et références</h3><ul style="padding-left:20px">${(speciesReferences[name]||[{label:"Fiche de référence",url:f.source}]).map(r=>`<li style="margin:5px 0"><a href="${r.url}" target="_blank" rel="noopener" style="color:var(--acc)">${r.label} ↗</a></li>`).join("")}</ul>
  </article>`;
  $('speciesListBack').onclick=renderGrid;
+ $('speciesLureWiki').onclick=()=>show('lure-wiki');
+ $('speciesStrategyWiki').onclick=()=>{show('strategy-library');$('strategySpecies').value=name;$('strategySeason').value='';renderStrategies()};
 }
 function renderGrid(){
  $('speciesGrid').innerHTML=speciesData.map(d=>`<button class="cell" data-species="${d.n}" style="text-align:left;cursor:pointer;min-width:0">
@@ -1174,6 +1251,7 @@ function renderGrid(){
  <div style="font-weight:700;margin-top:8px">${d.emoji} ${d.n}</div><small style="color:var(--mut);font-style:italic">${d.s}</small><p style="font-size:12px;color:var(--mut);margin-bottom:0">${d.desc}</p></button>`).join('');
  $('speciesGrid').querySelectorAll('[data-species]').forEach(b=>b.onclick=()=>openSpecies(b.dataset.species));
 }
+window.PiscatoOpenSpecies=(name)=>{show('species');renderGrid();openSpecies(name)};
 $('nspecies').onclick=()=>{show('species');renderGrid()};
 $('speciesBack').onclick=()=>show('home');
 renderGrid();
@@ -1196,6 +1274,29 @@ const profiles={
 'Aspe':[['Minnow 7–11 cm','Cuillère ondulante','Radiers, courants et chasses','Récupération rapide et linéaire','Stickbait','Lipless crankbait','Zones de chasse','Stop-and-go rapide'],['Stickbait','Minnow 9–12 cm','Chasses de surface et courants','Lancer au-delà puis ramener vite','Lipless crankbait','Cuillère ondulante','Pleine eau et veines rapides','Récupération soutenue'],['Minnow 9–12 cm','Lipless crankbait','Courants, radiers et bancs de fourrage','Linéaire rapide avec accélérations','Cuillère ondulante','Stickbait','Zones de chasse','Récupération vive'],['Minnow dense','Lipless crankbait','Courants profonds et bordures','Récupération rapide dans la couche active','Cuillère ondulante','Shad fin','Veines de courant','Linéaire soutenu']]
 };
 const rationale=['Les poissons exploitent les postes de transition et les premières zones de nourriture active.','La chaleur et la luminosité déplacent souvent l’activité vers les ombres, les couches fraîches et les périodes courtes.','Le fourrage et les prédateurs se regroupent ; prospecter les cassures et les zones de chasse devient pertinent.','L’activité peut ralentir : réduire la vitesse, insister sur les zones de tenue et allonger les pauses.'];
+
+const strategyRationale={
+'Brochet':['Après la reproduction, les bordures, herbiers naissants et zones de transition permettent de rechercher les poissons en déplacement.','Les herbiers, ombres et fenêtres de faible lumière sont des postes à tester ; surveille l’oxygénation en période chaude.','Les bordures, plateaux et cassures proches du fourrage permettent de couvrir les zones de chasse.','Les poissons peuvent se tenir plus bas ou près des structures ; une présentation lente et contrôlée aide à explorer ces postes.'],
+'Sandre':['Les pieds de cassure et chenaux sont à explorer en tenant compte des périodes de reproduction et des règles locales.','Les couches profondes, ombres et postes oxygénés sont à comparer ; la présence de fourrage guide le choix de profondeur.','Les cassures et regroupements de fourrage peuvent concentrer les poissons ; alterne leurre souple et vibration.','Les fosses et ruptures de pente sont des zones de recherche ; contrôle la descente et garde le contact sans supposer que le poisson est toujours au fond.'],
+'Perche':['Les bordures, structures et bancs de petits poissons sont des zones de recherche ; commence avec un leurre de petite taille.','Les herbiers, ombres et bancs de fourrage sont à prospecter à différentes couches, surtout quand la lumière est forte.','Les bancs de fourrage et cassures peuvent rassembler les perches ; un leurre plus mobile aide à localiser les poissons actifs.','Les structures et zones calmes sont à explorer lentement ; vérifie la présence de bancs avant de multiplier les lancers.'],
+'Black-bass':['Les abris, bois et herbiers sont des postes à inspecter avec une présentation précise ; respecte les périodes sensibles de reproduction.','Les ombres, herbiers et postes peu profonds peuvent être intéressants ; adapte les horaires et évite les eaux trop chaudes.','Les bordures, obstacles et pentes permettent d’alterner prospection rapide et présentations lentes.','Les poissons peuvent rester près des abris et des zones plus profondes ; ralentis et privilégie les présentations contrôlées.'],
+'Silure':['Les fosses, bordures et zones de courant sont à prospecter à mesure que l’eau se réchauffe ; adapte le matériel à la taille potentielle du poisson.','Les postes ombragés et zones oxygénées sont à rechercher ; évite de conclure qu’un grand poisson est forcément actif en pleine chaleur.','Les fosses, cassures et zones de chasse sont à comparer en fonction des déplacements du fourrage.','Les zones profondes et calmes peuvent servir de postes de tenue ; réduis la vitesse et vérifie la présence réelle de poissons.'],
+'Truite fario':['Les veines, radiers et bordures sont à prospecter selon le débit et la température ; évite les secteurs de frai ou fermés.','La priorité est de trouver une eau fraîche et oxygénée ; en cas de forte chaleur, limite les manipulations et renonce si nécessaire.','Les courants, têtes de fosse et postes de tenue sont à explorer en tenant compte de la période de reproduction locale.','Les fosses et courants lents peuvent abriter les poissons ; une présentation précise et discrète est souvent préférable.'],
+'Truite arc-en-ciel':['Les courants, arrivées d’eau et zones oxygénées sont à prospecter ; le comportement dépend fortement du milieu et de l’origine des poissons.','Recherche les secteurs frais et oxygénés et évite les périodes où la température rend la capture risquée.','Les postes de tenue et arrivées d’eau sont à tester ; l’activité varie selon les populations et les éventuels lâchers.','Les couches intermédiaires et zones calmes sont à comparer avec une présentation lente ; adapte au comportement local observé.'],
+'Chevesne':['Les bordures et courants modérés sont des zones de recherche ; observe les poissons avant de choisir la taille du leurre.','Les ombres, courants et postes où dérivent des proies sont à explorer avec des leurres compacts et discrets.','Les veines de courant et zones de regroupement alimentaire sont à prospecter en variant vitesse et profondeur.','Les zones calmes et profondes peuvent concentrer les poissons ; approche discrètement et présente un petit leurre sans brusquer le poste.'],
+'Aspe':['Les veines de courant et premières chasses sont à surveiller ; adapte la distance et la vitesse à l’activité observée.','Les chasses de surface et courants soutenus sont des indices utiles ; un leurre compact et rapide peut traverser la zone active.','Les bancs de fourrage et courants sont à prospecter en couvrant de l’eau ; varie la vitesse pour trouver le rythme de poursuite.','L’activité peut être plus ponctuelle ; recherche les postes de tenue et les fenêtres les plus douces plutôt que de lancer au hasard.']
+};
+const strategyAlternative={
+'Brochet':'Plan B : change de couche et de signal, en passant d’une imitation de poisson à une présentation plus mobile ou plus proche de la surface.',
+'Sandre':'Plan B : quitte le linéaire près du fond pour une présentation finesse ou verticale, ou inversement selon la profondeur réellement occupée.',
+'Perche':'Plan B : passe d’une prospection mobile à une présentation finesse plus lente, ou utilise un leurre métallique pour localiser un banc actif.',
+'Black-bass':'Plan B : change le niveau d’évolution et le type de présentation, d’un leurre de réaction vers un montage finesse ou anti-obstacle.',
+'Silure':'Plan B : change la couche prospectée et le volume du signal ; contrôle toujours la capacité du matériel et du poste.',
+'Truite fario':'Plan B : change l’angle de dérive et le type de leurre, en passant du poisson nageur à une cuillère ou une petite présentation souple.',
+'Truite arc-en-ciel':'Plan B : compare une présentation métallique et un leurre souple, puis change de couche avant d’insister.',
+'Chevesne':'Plan B : réduis la taille et la discrétion du leurre, ou change l’angle pour présenter dans la dérive.',
+'Aspe':'Plan B : modifie la vitesse et la profondeur, en passant d’une imitation de poisson rapide à une présentation plus discrète si les attaques cessent.'
+};
 const strategies=[];
 const strategyRanges={
 'Brochet':{a:'12–20 cm',b:'15–25 cm',w:'10–30 g de tête plombée selon profondeur et courant'},
@@ -1232,46 +1333,148 @@ for(const sp of species){
   const p=profiles[sp][si];
   for(const plan of ['A','B']){
    const lure=plan==='A'?p[0]:p[4], advice=strategyAdvice(sp,si,plan,lure);
-   strategies.push({species:sp,season:seasonNames[si],plan,technique:lure,lure,size:advice.size,weight:advice.weight,color:'Naturelle proche du fourrage en eau claire ; plus contrastée en eau teintée ou faible lumière. Tester une seule variable à la fois.',depth:plan==='A'?p[2]:p[6],animation:plan==='A'?p[3]:p[7],why:plan==='A'?rationale[si]:'Plan volontairement différent : modifier la silhouette, le signal ou la présentation pour provoquer une réaction différente.',conditions:advice.conditions,change:advice.change});
+   strategies.push({species:sp,season:seasonNames[si],plan,technique:lure,lure,size:advice.size,weight:advice.weight,color:'Naturelle proche du fourrage en eau claire ; plus contrastée en eau teintée ou faible lumière. Tester une seule variable à la fois.',depth:plan==='A'?p[2]:p[6],animation:plan==='A'?p[3]:p[7],why:plan==='A'?strategyRationale[sp][si]:strategyAlternative[sp],conditions:advice.conditions,change:advice.change});
   }
  }
 }
 const $=id=>document.getElementById(id);
 function strategyAdaptation(x){
- const water=$('strategyWater').value,temp=$('strategyTemp').value,clarity=$('strategyClarity').value,current=$('strategyCurrent').value,approach=$('strategyApproach').value,activity=$('strategyActivity').value;
- const out=[];
- if(water==='river'||water==='stream')out.push('En eau courante : lance trois-quarts amont ou amont selon le leurre, contrôle la dérive et augmente le lest uniquement si tu perds le contact ou le contrôle.');
- if(water==='lake'||water==='pond')out.push('En eau calme : prospecte les structures, les bordures et les changements de profondeur ; teste plusieurs couches avant de conclure que les poissons sont absents.');
- if(water==='canal')out.push('En canal : cible les cassures, piles, écluses et bordures ; adapte l’angle pour présenter le leurre près des structures sans rester accroché.');
- if(temp==='cold')out.push('Eau froide mesurée ou estimée sous 10 °C : commence par ralentir et allonger les pauses ; garde une présentation plus mobile si des chasses sont visibles.');
- if(temp==='mild')out.push('Eau tempérée entre 10 et 18 °C : explore plusieurs vitesses et profondeurs ; la présence de fourrage reste plus informative que la température seule.');
- if(temp==='warm')out.push('Eau chaude au-dessus de 18 °C : recherche les zones oxygénées, les arrivées d’eau et les fenêtres de faible lumière ; évite d’insister dans une couche pauvre en oxygène.');
- if(clarity==='clear')out.push('Eau claire : démarre avec un coloris naturel, une silhouette discrète et des lancers éloignés du poste.');
- if(clarity==='tinted')out.push('Eau teintée : augmente légèrement le contraste ou la vibration, sans grossir automatiquement le leurre.');
- if(clarity==='muddy')out.push('Eau très trouble : privilégie un signal facile à localiser (vibration, silhouette contrastée) et réduis la vitesse si les poissons ont peu de temps pour intercepter.');
- if(clarity==='green')out.push('Eau verte / algues : choisis un contraste visible et vérifie que le leurre ne ramasse pas les végétaux à chaque passage.');
- if(current==='still')out.push('Courant nul : un lest léger et une descente naturelle peuvent suffire ; ne surplombe pas inutilement le leurre.');
- if(current==='light')out.push('Courant faible : laisse le leurre travailler dans la dérive et ajuste le poids pour garder une trajectoire maîtrisée.');
- if(current==='medium')out.push('Courant modéré : augmente le lest seulement jusqu’au contrôle souhaité ; présente le leurre le long des veines et contre-courants.');
- if(current==='strong')out.push('Courant fort : vise les amortis, bordures et zones de refuge ; utilise un leurre assez dense pour contrôler la présentation sans forcer.');
- if(approach==='shore')out.push('Du bord : privilégie les angles qui longent la berge, les pointes et les postes accessibles ; évite de piétiner la zone avant de pêcher.');
- if(approach==='boat')out.push('En bateau : approche à distance, garde une dérive ou une position stable et couvre les cassures en éventail ; la verticale n’est pertinente que si le poste et la profondeur s’y prêtent.');
- if(activity==='feeding')out.push('Chasses visibles : approche sans traverser la zone, lance au-delà et ramène à travers l’activité ; teste d’abord la vitesse correspondant à la poursuite observée.');
- if(activity==='follows')out.push('Suivis sans attaque : ralentis, change l’angle ou la profondeur et propose un profil plus discret avant de changer complètement de secteur.');
- if(activity==='quiet')out.push('Aucune activité visible : cela ne prouve pas l’absence de poissons ; explore méthodiquement les postes de tenue et change de couche après quelques passages.');
- if(!out.length)out.push('Renseigne quelques conditions ci-dessus pour obtenir une adaptation plus ciblée. Sans mesure de température ou observation de fourrage, Piscato n’en invente pas.');
+ const val=id=>$(id)?.value||'';
+ const water=val('strategyWater'),temp=val('strategyTemp'),clarity=val('strategyClarity'),current=val('strategyCurrent'),approach=val('strategyApproach'),activity=val('strategyActivity'),habitat=val('strategyHabitat'),depth=val('strategyDepth'),forage=val('strategyForage'),light=val('strategyLight');
+ const out=[],sp=x.species,lure=x.lure.toLowerCase();
+ const add=(condition,text)=>{if(condition)out.push(text)};
+ if(water==='river'||water==='stream')out.push('Milieu courant : lis la veine principale, les bordures et les amortis. Présente le leurre dans le sens qui garde son action naturelle ; ne monte le grammage que si tu ne contrôles plus sa trajectoire.');
+ if(water==='lake'||water==='pond')out.push('Milieu calme : explore les bordures, les structures et les ruptures de pente. Cherche les poissons dans plusieurs couches avant de conclure qu’ils sont absents.');
+ if(water==='canal')out.push('Canal : prospecte les piles, écluses, bordures et pieds de berges. Les angles parallèles aux structures permettent souvent de garder le leurre dans la zone utile.');
+ add(temp==='cold','Eau sous 10 °C : commence par une présentation contrôlée et des pauses plus longues, mais conserve une animation plus vive si des poissons poursuivent activement.');
+ add(temp==='mild','Eau entre 10 et 18 °C : compare au moins deux vitesses et deux couches d’eau. La présence réelle de fourrage reste un indice plus direct que la température seule.');
+ add(temp==='warm','Eau au-dessus de 18 °C : cherche les secteurs oxygénés, les arrivées d’eau et les fenêtres de faible luminosité. En période de chaleur marquée, évite de prolonger le combat et la manipulation des poissons.');
+ add(clarity==='clear','Eau claire : privilégie d’abord une teinte naturelle, une silhouette adaptée au fourrage et une approche à distance pour ne pas pousser les poissons.');
+ add(clarity==='tinted','Eau teintée : teste un contraste modéré ou une vibration plus perceptible ; ne grossis pas automatiquement la taille du leurre.');
+ add(clarity==='muddy','Eau très trouble : choisis un leurre facile à localiser par ses vibrations ou sa silhouette contrastée et prospecte plus lentement pour laisser le temps à l’interception.');
+ add(clarity==='green','Eau verte / algues : adapte le contraste à la visibilité réelle et vérifie que le leurre ne se charge pas de végétaux à chaque passage.');
+ add(current==='still','Courant nul : un montage léger peut suffire. Garde le contact avec le leurre sans le surplomber inutilement.');
+ add(current==='light','Courant faible : laisse travailler la dérive et ajuste le poids juste assez pour contrôler la présentation.');
+ add(current==='medium','Courant modéré : cherche les veines, contre-courants et amortis ; augmente le lest progressivement plutôt que de bloquer la nage.');
+ add(current==='strong','Courant fort : cible les zones de refuge et les amortis. Utilise un leurre assez dense pour rester contrôlable, sans pêcher systématiquement le plein courant.');
+ add(approach==='shore','Du bord : privilégie les lancers en éventail, les pointes et les angles qui longent les berges. Approche discrètement et évite de piétiner le poste avant de le pêcher.');
+ add(approach==='boat','En bateau : conserve une distance de lancer, maîtrise la dérive et couvre les cassures en éventail. La verticale n’est pertinente que si tu localises les poissons et contrôles la profondeur.');
+ add(activity==='feeding','Chasses visibles : approche sans traverser la zone, lance au-delà et ramène à travers l’activité. Commence par faire correspondre taille et vitesse à la proie observée.');
+ add(activity==='follows','Suivis sans attaque : change d’abord un seul paramètre — vitesse, pause, angle ou profondeur — puis essaie un profil plus discret.');
+ add(activity==='quiet','Aucune activité visible : cela ne prouve pas l’absence de poissons. Vérifie la présence de fourrage, prospecte les postes de tenue et change de couche après quelques passages.');
+ add(habitat==='weeds','Herbiers : longe les bordures et les trouées. Si le leurre accroche, passe à une présentation plus anti-herbe ou nage au-dessus de la végétation.');
+ add(habitat==='wood','Bois, piles et obstacles : pêche précisément les faces amont/aval et les ombres. Un montage protégé et des lancers courts réduisent les accrochages.');
+ add(habitat==='dropoff','Cassure, fosse ou chenal : couvre le haut, la pente puis le pied de cassure. Pour un poisson tenu au fond, garde le leurre près du substrat sans labourer celui-ci.');
+ add(habitat==='current','Veine de courant / radier : distingue courant rapide, bordure de veine et amorti. Les poissons peuvent se tenir à l’écart du flux principal pour économiser leur énergie.');
+ add(habitat==='flat','Plateau / haut-fond : prospecte en éventail et teste une récupération régulière pour repérer les poissons actifs, puis ralentis sur les zones qui donnent des contacts.');
+ add(habitat==='shade','Ombre / berge abritée : passe près des limites ombre-lumière et présente le leurre sans entrer directement dans le poste.');
+ add(depth==='surface','Couche de surface : un leurre de surface ou peu plongeant peut être testé si des chasses ou des poissons actifs sont visibles ; sinon, compare avec une couche juste sous la surface.');
+ add(depth==='shallow','1 à 2 m : privilégie les leurres peu plongeants ou contrôle la vitesse pour éviter de labourer le fond.');
+ add(depth==='mid','2 à 5 m : choisis un leurre dont la profondeur de nage couvre la couche visée ; compte la descente et garde un contact régulier.');
+ add(depth==='deep','Plus de 5 m : contrôle la descente et le contact avec le leurre. En bateau, la verticale peut aider si les poissons sont localisés ; du bord, adapte le poids au courant et à la distance.');
+ add(forage==='fry','Alevins / petits poissons observés : commence avec un profil fin et une taille proche de la proie, puis augmente si les poissons sélectionnent des proies plus grosses.');
+ add(forage==='whitefish','Poissons blancs de taille moyenne : un profil de leurre plus volumineux peut être testé, sans dépasser ce que les prédateurs peuvent intercepter dans les conditions présentes.');
+ add(forage==='crayfish','Écrevisses / invertébrés : explore les fonds, blocs et obstacles avec un leurre compact de type créature, craw ou jig lorsque cela correspond à l’espèce ciblée.');
+ add(forage==='mixed','Fourrage varié : commence par une imitation polyvalente et observe la réaction. Évite de changer simultanément taille, couleur et animation.');
+ add(light==='bright','Forte luminosité : teste les ombres, les bordures profondes et les postes couverts ; en eau claire, une présentation discrète est un bon point de départ.');
+ add(light==='soft','Faible lumière / ciel couvert : les poissons peuvent quitter certains abris ; prospecte davantage les transitions et teste un leurre plus visible si l’eau est teintée.');
+ add(light==='dark','Aube, crépuscule ou nuit : cible les transitions peu profondes et les postes de chasse connus. Un leurre contrasté ou vibratoire peut aider, mais garde une vitesse contrôlée.');
+ if(sp==='Brochet')add(habitat==='weeds'||habitat==='wood','Pour le brochet : vérifie particulièrement les lisières d’herbiers et les obstacles, avec un montage et un bas de ligne adaptés à ses dents.');
+ if(sp==='Sandre')add(depth==='deep'||habitat==='dropoff','Pour le sandre : vérifie le contact près du fond et les pieds de cassure, sans supposer que tous les poissons sont collés au substrat.');
+ if(sp==='Perche')add(forage==='fry'||activity==='feeding','Pour la perche : si les chasses sont groupées, teste un petit leurre puis ajuste la taille à celle du fourrage ; les bancs peuvent se déplacer rapidement.');
+ if(sp==='Black-bass')add(habitat==='weeds'||habitat==='wood','Pour le black-bass : les abris et obstacles justifient des présentations précises, souvent avec un montage limitant les accrocs.');
+ if(sp==='Silure')add(current==='strong'||depth==='deep','Pour le silure : cible les zones de tenue et les ruptures de courant ; adapte fortement la taille, le poids et le matériel à la puissance du poisson et au poste.');
+ if(sp==='Truite fario'||sp==='Truite arc-en-ciel')add(temp==='warm','Pour la truite : en eau chaude, privilégie la prudence et les secteurs frais et oxygénés ; renonce si les conditions risquent de compromettre la survie du poisson.');
+ if(sp==='Chevesne'||sp==='Aspe')add(activity==='feeding'||habitat==='current','Pour '+sp.toLowerCase()+' : observe les chasses et les veines de courant ; un leurre compact lancé au-delà de l’activité peut permettre une traversée naturelle.');
+ if(/frog|popper|stickbait|buzzbait|surface/.test(lure)&&depth==='deep')out.push('Attention : le leurre sélectionné travaille en surface alors que la profondeur indiquée est supérieure à 5 m. Garde-le comme recherche de poissons montés ou choisis le Plan B pour couvrir la couche profonde.');
+ if(/drop shot|verticale/.test(lure)&&depth==='surface')out.push('Attention : la présentation sélectionnée travaille près du fond alors que la couche indiquée est superficielle. Essaie le Plan B ou une présentation plus haute dans la colonne d’eau.');
+ if(!out.length)out.push('Précise un poste, une profondeur ou le fourrage observé pour affiner ce conseil. Les éléments inconnus restent inconnus : Piscato ne les devine pas.');
  return out.join(' ');
+}
+function strategyCompatibility(x){
+ const val=id=>$('strategy'+id)?.value||'';
+ const cues=(x.depth+' '+x.lure+' '+x.technique+' '+x.animation+' '+x.why+' '+x.conditions).toLowerCase();
+ const tests=[];
+ const add=(id,weight,patterns)=>{const v=val(id);if(!v)return;const re=patterns[v];if(re)tests.push({weight,match:re.test(cues)})};
+ add('Habitat',2,{
+  weeds:/herbier|v[eé]g[eé]t|n[eé]nuphar|frog|anti-herbe/,
+  wood:/bois|pile|obstacle|branche|structure|texas|creature|craw/,
+  dropoff:/cassure|fosse|chenal|fond|verticale|drop shot|jig/,
+  current:/courant|veine|radier|amorti|stream|rivière|fleuve/,
+  flat:/plateau|haut-fond|haut fond|banc|zone peu profonde/,
+  shade:/ombre|ombrag|abri|couvert|sous branche/
+ });
+ add('Depth',2,{
+  surface:/surface|topwater|frog|popper|stickbait|buzzbait|wakebait|propbait/,
+  shallow:/bordure|herbier|peu profond|surface|0.?1.?m|1.?2.?m|frog|stickbait|spinnerbait/,
+  mid:/mi-eau|inter-couche|intercouche|2.?4.?m|2.?5.?m|swimbait|jerkbait|crankbait|shad/,
+  deep:/fond|fosse|cassure|chenal|profond|verticale|drop shot|football jig|lame vibrante|deep diver/
+ });
+ add('Forage',2,{
+  fry:/pintail|finesse|micro|grub|petit|3–5|3–7|4–7|5–8|2–5|alevin/,
+  whitefish:/shad|swimbait|glidebait|jerkbait|minnow|gros|12–|15–|18–|poisson/,
+  crayfish:/craw|creature|créature|écrevisse|texas|carolina|jika|cheburashka|rubber jig|football jig|worm/,
+  mixed:/shad|poisson|crankbait|cuillère|spinnerbait|leurre/
+ });
+ add('Activity',1.5,{
+  feeding:/surface|chasse|rapide|power|spinnerbait|chatterbait|lipless|crankbait|stickbait|jerkbait|linéaire/,
+  follows:/twitch|jerk|pause|suspending|stop-and-go|stop and go|finesse|pintail/,
+  quiet:/lent|pause|drop shot|ned rig|verticale|micro-jig|finesse|deadstick|grattage|petits bonds/
+ });
+ add('Light',1,{
+  bright:/ombre|ombrag|herbier|fond|cassure|abri|discr[eè]t|naturel/,
+  soft:/surface|bordure|chasse|contraste|vibrat|leurre mobile/,
+  dark:/surface|bordure|chasse|contraste|vibrat|silhouette/
+ });
+ add('Water',1.5,{
+  river:/courant|veine|radier|chenal|amorti|bordure|fleuve|rivière|ruisseau/,
+  stream:/courant|veine|radier|amorti|ruisseau|petit cours d'eau/,
+  lake:/plateau|cassure|fosse|herbier|pleine eau|lac|retenue/,
+  pond:/herbier|bordure|plateau|faible profondeur|étang/,
+  canal:/chenal|pile|écluse|berge|canal|cassure/
+ });
+ add('Temp',1,{
+  cold:/hiver|eau froide|lent|longues pauses|profondeur|fosse/,
+  mild:/printemps|automne|transition|tempérée|fourrage/,
+  warm:/été|eau chaude|oxygén|ombre|aube|crépuscule/
+ });
+ add('Clarity',1,{
+  clear:/naturel|discret|eau claire|translucide|silhouette discrète/,
+  tinted:/contraste|vibration|eau teintée|chartreuse|flash/,
+  muddy:/trouble|vibration|fort signal|contraste|silhouette/,
+  green:/herbier|végétation|algue|anti-herbe|contraste/
+ });
+ add('Current',1,{
+  still:/eau calme|lac|étang|plateau|verticale|finesse/,
+  light:/courant faible|dérive|bordure|petit lest/,
+  medium:/courant|veine|amorti|radier|chenal/,
+  strong:/courant fort|courant soutenu|amorti|refuge|lest|cassure/
+ });
+ add('Approach',0.8,{
+  shore:/bordure|berge|rive|lancer|herbier|bord/,
+  boat:/verticale|fosse|chenal|cassure|pleine eau|dérive|sonde/
+ });
+ if(!tests.length)return {score:null,matched:0,total:0};
+ const total=tests.reduce((n,t)=>n+t.weight,0),matched=tests.reduce((n,t)=>n+(t.match?t.weight:0),0);
+ return {score:Math.round(100*matched/total),matched:tests.filter(t=>t.match).length,total:tests.length};
 }
 function renderStrategies(){
  const fsp=$('strategySpecies').value,fs=$('strategySeason').value;
- const rows=strategies.filter(x=>(!fsp||x.species===fsp)&&(!fs||x.season===fs));
- $('strategyCount').textContent=rows.length+' plans disponibles · '+rows.length/2+' combinaisons espèce / saison';
- $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span></div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p><h3>Adaptation aux conditions</h3><p>${strategyAdaptation(x)}</p></article>`).join('');
- $('strategyResults').querySelectorAll('[data-fish-link]').forEach(b=>b.onclick=()=>{show('species');const c=[...$('speciesGrid').querySelectorAll('[data-species]')].find(v=>v.dataset.species===b.dataset.fishLink);if(c)c.click()});
- $('strategyResults').querySelectorAll('[data-lure-link]').forEach(b=>b.onclick=()=>{show('lure-wiki');const c=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>v.dataset.lure===b.dataset.lureLink);if(c)c.click()});
+ const all=strategies.filter(x=>(!fsp||x.species===fsp)&&(!fs||x.season===fs));
+ const rows=all.map(x=>({...x,fit:strategyCompatibility(x)})).sort((a,b)=>{
+  if(a.fit.score===null&&b.fit.score===null)return a.species.localeCompare(b.species)||a.season.localeCompare(b.season)||a.plan.localeCompare(b.plan);
+  if(a.fit.score===null)return 1;if(b.fit.score===null)return -1;
+  return b.fit.score-a.fit.score||a.species.localeCompare(b.species)||a.season.localeCompare(b.season)||a.plan.localeCompare(b.plan);
+ });
+ const hasFit=rows.some(x=>x.fit.score!==null);
+ const combinations=new Set(rows.map(x=>x.species+'|'+x.season)).size;
+ $('strategyCount').textContent=rows.length+' plans affichés · '+combinations+' combinaisons espèce / saison'+(hasFit?' · classés par correspondance indicative aux critères renseignés.':' · renseigne plusieurs critères (milieu, température, clarté, courant, approche, poste, profondeur, fourrage, activité ou lumière) pour obtenir un classement contextuel.');
+ $('strategyResults').innerHTML=rows.map(x=>`<article class="cell" style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost" data-fish-link="${x.species}" style="padding:5px 8px">${x.species} · fiche</button><span class="chip">${x.season} · Plan ${x.plan}</span>${x.fit.score===null?'':'<span class="chip">Correspondance indicative · '+x.fit.score+' %</span>'}</div><h3>${x.technique}</h3><p><b>Leurre :</b> <button class="btn ghost" data-lure-link="${x.lure}" style="padding:5px 8px">${x.lure} · Wiki</button></p><p><b>Taille :</b> ${x.size}</p><p><b>Poids :</b> ${x.weight}</p><p><b>Couleur :</b> ${x.color}</p><p><b>Zone / profondeur :</b> ${x.depth}</p><p><b>Animation :</b> ${x.animation}</p><p><b>Pourquoi :</b> ${x.why}</p><p><b>Conditions :</b> ${x.conditions}</p><p><b>Déclencheur de changement :</b> ${x.change}</p><h3>Adaptation aux conditions</h3><p>${strategyAdaptation(x)}</p></article>`).join('');
+ $('strategyResults').querySelectorAll('[data-fish-link]').forEach(b=>b.onclick=()=>window.PiscatoOpenSpecies(b.dataset.fishLink));
+ $('strategyResults').querySelectorAll('[data-lure-link]').forEach(b=>b.onclick=()=>window.PiscatoOpenLure(b.dataset.lureLink));
 }
 species.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;$('strategySpecies').append(o)});
-['strategySpecies','strategySeason','strategyWater','strategyTemp','strategyClarity','strategyCurrent','strategyApproach','strategyActivity'].forEach(id=>$(id).onchange=renderStrategies);renderStrategies();
+['strategySpecies','strategySeason','strategyWater','strategyTemp','strategyClarity','strategyCurrent','strategyApproach','strategyActivity','strategyHabitat','strategyDepth','strategyForage','strategyLight'].forEach(id=>$(id).onchange=renderStrategies);renderStrategies();
 const lures=[
 ['Shad / paddle tail','Souple à caudale qui bat à la récupération. Vibration régulière, utile en linéaire, traction et verticale.','Pleine eau à proximité du fond','Linéaire, stop-and-go, traction, verticale','Brochet, sandre, perche, silure'],
 ['Pintail / finesse shad','Souple à action discrète, souvent animé par la ligne et les mouvements de canne.','Toutes couches selon montage','Drop shot, verticale, linéaire subtil','Sandre, perche, truite'],
@@ -1329,8 +1532,68 @@ function lureGuidance(name){
  if(/frog|popper|stickbait|propbait|wakebait/.test(n))return {family:'Leurre de surface',rig:'Contrôler les anneaux, hameçons et pointes ; choisir un modèle adapté aux herbiers ou à l’eau libre.',size:'Choisir une silhouette visible mais cohérente avec les proies présentes.',color:'Dos visible pour le pêcheur ; ventre naturel ou contrasté selon luminosité et transparence.',plus:'Permet de cibler les poissons qui chassent en surface et de pêcher au-dessus des obstacles.',limit:'Dépend des poissons actifs dans la couche supérieure et peut être inefficace en profondeur.',mistake:'Après une attaque manquée, marquer une pause au lieu d’arracher immédiatement le leurre.'};
  return {family:'Poisson nageur',rig:'Vérifier l’anneau, les hameçons et la profondeur de nage annoncée ; choisir un modèle flottant, suspending ou coulant selon le poste.',size:'Caler la longueur sur le fourrage et la distance de lancer nécessaire.',color:'Naturel en eau claire ; contraste et silhouette plus visibles en eau teintée ou faible lumière.',plus:'Permet de couvrir de l’eau et d’explorer une profondeur définie avec une nage intégrée.',limit:'La profondeur réelle varie avec la vitesse, le diamètre de ligne et l’angle de récupération.',mistake:'Ne pas supposer que la profondeur indiquée est identique dans toutes les conditions.'};
 }
-function renderLures(){ $('lureGrid').innerHTML=lures.map((l,i)=>`<button class="cell" data-lure="${l[0]}" style="text-align:left;cursor:pointer"><span class="chip">${i+1}</span><h3>${l[0]}</h3><p>${l[1]}</p><p><b>Profondeur :</b> ${l[2]}</p><p><b>Animation :</b> ${l[3]}</p><p><b>Espèces :</b> ${l[4]}</p></button>`).join('');$('lureGrid').querySelectorAll('[data-lure]').forEach(b=>b.onclick=()=>{const l=lures.find(v=>v[0]===b.dataset.lure),g=lureGuidance(l[0]);$('lureGrid').innerHTML=`<article class="cell" style="grid-column:1/-1"><button class="back" id="lureListBack">‹ Retour aux leurres</button><h2>${l[0]}</h2><p class="chip">${g.family}</p><p>${l[1]}</p><h3>Profondeur de nage</h3><p>${l[2]}</p><h3>Animations</h3><p>${l[3]}</p><h3>Montage et armement</h3><p>${g.rig}</p><h3>Taille et choix</h3><p>${g.size}</p><h3>Couleurs</h3><p>${g.color}</p><h3>Espèces ciblées</h3><p>${l[4]}</p><h3>Atouts et limites</h3><p><b>Atout :</b> ${g.plus}</p><p><b>Limite :</b> ${g.limit}</p><h3>Erreur fréquente</h3><p>${g.mistake}</p><p class="hint">Ajuste la taille, le poids et la vitesse à la profondeur, au courant et au fourrage observés. Ces repères sont généraux : adapte-les au modèle exact du leurre.</p></article>`;$('lureListBack').onclick=renderLures}) }
+function renderLures(){ $('lureGrid').innerHTML=lures.map((l,i)=>`<button class="cell" data-lure="${l[0]}" style="text-align:left;cursor:pointer"><span class="chip">${i+1}</span><h3>${l[0]}</h3><p>${l[1]}</p><p><b>Profondeur :</b> ${l[2]}</p><p><b>Animation :</b> ${l[3]}</p><p><b>Espèces :</b> ${l[4]}</p></button>`).join('');$('lureGrid').querySelectorAll('[data-lure]').forEach(b=>b.onclick=()=>{const l=lures.find(v=>v[0]===b.dataset.lure),g=lureGuidance(l[0]);$('lureGrid').innerHTML=`<article class="cell" style="grid-column:1/-1"><button class="back" id="lureListBack">‹ Retour aux leurres</button><h2>${l[0]}</h2><p class="chip">${g.family}</p><p>${l[1]}</p><h3>Profondeur de nage</h3><p>${l[2]}</p><h3>Animations</h3><p>${l[3]}</p><h3>Montage et armement</h3><p>${g.rig}</p><h3>Taille et choix</h3><p>${g.size}</p><h3>Couleurs</h3><p>${g.color}</p><h3>Espèces ciblées</h3><p>${l[4]}</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${species.filter(n=>{const t=l[4].toLowerCase();return t.includes(n.toLowerCase())||((n==="Truite fario"||n==="Truite arc-en-ciel")&&t.includes("truite"))}).map(n=>`<button class="btn ghost" data-lure-fish="${n}" style="padding:5px 8px">${n} · fiche</button>`).join("")}</div><h3>Atouts et limites</h3><p><b>Atout :</b> ${g.plus}</p><p><b>Limite :</b> ${g.limit}</p><h3>Erreur fréquente</h3><p>${g.mistake}</p><p class="hint">Ajuste la taille, le poids et la vitesse à la profondeur, au courant et au fourrage observés. Ces repères sont généraux : adapte-les au modèle exact du leurre.</p></article>`;$('lureGrid').querySelectorAll('[data-lure-fish]').forEach(fb=>fb.onclick=()=>window.PiscatoOpenSpecies(fb.dataset.lureFish));$('lureListBack').onclick=renderLures}) }
+
+const calendarProfiles={
+'Brochet':{spring:3,summer:2,autumn:3,winter:2,notes:{spring:'Après la reproduction, recherche les zones végétalisées peu profondes et les bordures, sans oublier de vérifier les règles locales de protection.',summer:'Privilégie les périodes fraîches, les zones oxygénées, les ombres et les postes proches des herbiers.',autumn:'Le refroidissement et les déplacements du fourrage peuvent rendre les bordures et cassures intéressantes.',winter:'Activité souvent ralentie : insiste lentement sur les zones de tenue et adapte la profondeur.'}},
+'Sandre':{spring:2,summer:2,autumn:3,winter:2,notes:{spring:'Période de reproduction variable selon le milieu : ne cible pas les poissons sur les nids et vérifie impérativement les fermetures locales.',summer:'Cherche les postes profonds, ombragés ou oxygénés, avec des animations adaptées à la température.',autumn:'Les cassures, chenaux et concentrations de fourrage peuvent devenir intéressants.',winter:'Des poissons restent actifs mais les phases d’alimentation peuvent être courtes : approche lente près du fond.'}},
+'Perche':{spring:3,summer:3,autumn:3,winter:2,notes:{spring:'Les bordures, structures et bancs de petits poissons peuvent être productifs après la reproduction.',summer:'Recherche les bancs de fourrage, les herbiers et les postes ombragés ; adapte la taille du leurre.',autumn:'Les regroupements de fourrage peuvent concentrer les perches sur les plateaux et cassures.',winter:'Activité souvent plus ponctuelle : ralentis et localise les bancs avant d’insister.'}},
+'Black-bass':{spring:2,summer:3,autumn:3,winter:1,notes:{spring:'Période sensible autour de la reproduction : respecte les éventuelles fermetures et évite de déranger les poissons sur les nids.',summer:'Les postes ombragés, herbiers et structures peu profondes sont à explorer, surtout aux heures moins chaudes.',autumn:'Le poisson peut suivre le fourrage et quitter progressivement certains postes estivaux.',winter:'Métabolisme et activité souvent ralentis en eau froide : les opportunités sont plus ponctuelles.'}},
+'Silure':{spring:2,summer:3,autumn:3,winter:1,notes:{spring:'L’activité reprend progressivement avec le réchauffement ; observe les zones de courant et les postes de repos.',summer:'Période souvent favorable lorsque l’eau reste suffisamment oxygénée ; cherche les zones de tenue et de chasse.',autumn:'Les poissons peuvent encore s’alimenter activement avant le refroidissement marqué.',winter:'Activité généralement réduite et localisée ; privilégie les postes profonds et les animations lentes.'}},
+'Truite fario':{spring:3,summer:1,autumn:2,winter:1,notes:{spring:'La reprise d’activité dépend de la température, du débit et de la clarté ; prospecte les veines d’eau et zones de transition.',summer:'En période chaude, recherche les secteurs frais et oxygénés. Évite de fatiguer les poissons si l’eau est trop chaude ou pauvre en oxygène.',autumn:'L’activité peut rester intéressante, mais la reproduction approche dans de nombreux cours d’eau : vérifie les dates et secteurs de fermeture.',winter:'Activité souvent ralentie en eau froide ; pêche lente et conditions locales déterminantes.'}},
+'Truite arc-en-ciel':{spring:2,summer:1,autumn:2,winter:2,notes:{spring:'L’activité dépend fortement du milieu et des éventuels lâchers ; observe les courants et zones de tenue.',summer:'Recherche les secteurs frais et oxygénés ; la chaleur peut réduire fortement l’activité.',autumn:'Peut rester active selon les populations, les lâchers et les conditions du parcours.',winter:'La présence et l’activité dépendent beaucoup du type de milieu et des populations ; ne généralise pas les comportements des poissons déversés.'}},
+'Chevesne':{spring:2,summer:3,autumn:3,winter:2,notes:{spring:'Les poissons se déplacent et s’alimentent dans les courants modérés et près des bordures.',summer:'Les postes ombragés, courants et zones où dérivent des proies sont à observer ; les leurres discrets peuvent aider en eau claire.',autumn:'Les zones de courant et les regroupements alimentaires peuvent être intéressants.',winter:'Les poissons se regroupent parfois dans des zones plus calmes et profondes ; présentation discrète.'}},
+'Aspe':{spring:2,summer:3,autumn:3,winter:1,notes:{spring:'Surveille les veines de courant, les remous et les premières chasses de petits poissons.',summer:'Les chasses en surface et les zones de courant peuvent offrir de bonnes opportunités, notamment aux heures d’activité.',autumn:'Les bancs de fourrage et les courants soutenus sont à prospecter ; adapte la vitesse du leurre.',winter:'Activité souvent plus réduite ; recherche les postes de tenue et les périodes les plus douces.'}}
+};
+const calendarMonths=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+function calendarSeason(m){return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'}
+function calendarLevel(v){return v===3?['Fenêtre saisonnière à explorer','#79d6a5']:v===2?['Activité variable selon le milieu','#f0c36d']:['Activité souvent plus discrète','var(--mut)']}
+function renderCalendar(){
+ const month=Number($('calendarMonth').value)||new Date().getMonth()+1,season=calendarSeason(month),temp=$('calendarTemp').value.trim();
+ const names=speciesData.map(d=>d.n);
+ const rows=names.map(name=>({name,profile:calendarProfiles[name],data:speciesData.find(d=>d.n===name),score:calendarProfiles[name][season]})).sort((a,b)=>b.score-a.score);
+ $('calendarSeasonNote').innerHTML='<b>'+calendarMonths[month-1]+' · '+({spring:'printemps',summer:'été',autumn:'automne',winter:'hiver'}[season])+'</b><p style="margin:5px 0 0">Classement indicatif des périodes biologiques, pas un score de probabilité de capture.'+(temp!==''?'<br>Température saisie : <b>'+e(temp)+' °C</b>. Elle est affichée comme repère ; le calendrier ne calcule pas encore de seuil thermique propre à chaque espèce.':'<br>Une température mesurée peut aider à interpréter ces repères ; aucune valeur n’est inventée et aucune activité thermique n’est calculée.')+'</p>';
+ $('calendarResults').innerHTML=rows.map((r)=>{const level=calendarLevel(r.score);return '<article class="cell" style="min-width:0"><div style="display:flex;gap:10px;align-items:center"><img src="./images-species/'+r.data.img+'" alt="" style="width:76px;height:66px;object-fit:contain;border-radius:9px;background:#ffffff0b" onerror="this.style.display=\'none\'"><div style="min-width:0"><b>'+r.name+'</b><div style="font-size:12px;color:'+level[1]+';font-weight:700;margin-top:4px">'+level[0]+'</div></div></div><p style="font-size:13px;margin:9px 0">'+r.profile.notes[season]+'</p><div style="font-size:12px;color:var(--mut)">Statut légal : <b>à vérifier localement</b></div><button class="btn ghost" data-calendar-species="'+r.name+'" style="margin-top:8px">Voir la fiche espèce</button></article>'}).join('');
+ $('calendarResults').querySelectorAll('[data-calendar-species]').forEach(b=>b.onclick=()=>window.PiscatoOpenSpecies(b.dataset.calendarSpecies));
+}
+$('ncalendar').onclick=()=>{show('calendar');$('calendarMonth').value=String(new Date().getMonth()+1);renderCalendar()};
+$('calendarBack').onclick=()=>show('home');
+$('calendarMonth').onchange=renderCalendar;
+$('calendarTemp').oninput=renderCalendar;
+$('calendarTempClear').onclick=()=>{$('calendarTemp').value='';renderCalendar()};
+renderCalendar();
+
 renderLures();
+window.PiscatoOpenLure=(name)=>{
+ show('lure-wiki');renderLures();
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ const n=norm(name);
+ const aliases=[
+  [/big shad|big soft|gros leurre souple/,'Big softbait / gros leurre souple'],
+  [/swimbait articule|articulated/,'Swimbait articulé'],
+  [/glidebait|swimbait/,'Glidebait / swimbait'],
+  [/pintail|finesse shad/,'Pintail / finesse shad'],
+  [/shad|paddle tail/,'Shad / paddle tail'],
+  [/creature|craw/,'Creature / craw'],
+  [/drop shot/,'Drop shot'],[/ned rig|ned/,'Ned rig'],
+  [/texas/,'Texas rig'],[/carolina/,'Carolina rig'],[/wacky/,'Wacky rig'],[/neko/,'Neko rig'],
+  [/free rig/,'Free rig'],[/jika/,'Jika rig'],[/cheburashka/,'Cheburashka'],[/split shot/,'Split shot'],[/weightless/,'Weightless'],
+  [/jerkbait|minnow/,'Jerkbait / minnow'],[/crankbait/,'Crankbait'],
+  [/spinnerbait/,'Spinnerbait'],[/chatterbait/,'Chatterbait'],[/buzzbait/,'Buzzbait'],
+  [/frog/,'Frog'],[/popper/,'Popper'],[/stickbait/,'Stickbait'],[/propbait/,'Propbait'],
+  [/lame vibrante|blade bait/,'Lame vibrante'],[/spin tail/,'Spin tail'],
+  [/cuillere tournante|inline spinner/,'Cuillère tournante'],[/cuillere ondulante|spoon/,'Cuillère ondulante'],
+  [/metal jig/,'Metal jig'],[/swim jig/,'Swim jig'],[/micro.?jig/,'Micro-jig'],
+  [/jig head|tete plombee/,'Jig head / tête plombée'],[/sabot|football head/,'Sabot / football head'],
+  [/verticale/,'Verticale'],[/rubber jig|football jig|jig/,'Rubber jig / football jig'],
+  [/tube/,'Tube'],[/grub|twister/,'Grub / twister'],[/slug/,'Slug'],[/worm/,'Worm / finesse worm']
+ ];
+ let target=name;
+ const exact=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>norm(v.dataset.lure)===n);
+ if(!exact){const found=aliases.find(([re])=>re.test(n));if(found)target=found[1]}
+ const card=[...$('lureGrid').querySelectorAll('[data-lure]')].find(v=>norm(v.dataset.lure)===norm(target));
+ if(card)card.click();
+};
 $('nstrategies').onclick=()=>{show('strategy-library');renderStrategies()};
 $('nlures').onclick=()=>show('lure-wiki');
 $('strategyBack').onclick=()=>show('home');$('lureBack').onclick=()=>show('home');
